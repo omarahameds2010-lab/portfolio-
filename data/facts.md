@@ -19,8 +19,12 @@ If a value has no source, it is not on the site.
    `python -m pytest tests/ -q` in the cloned repo (225 passed, 3 warnings, 18.25 s).
    Environment matched CI: `EMBEDDING_MODEL=hash-dev`, `SANAD_API_KEYS=demo-key-123`,
    dependencies from `requirements-ci.txt`, Python 3.14.7.
-   The **812** figure (517 API + 295 UI) belongs to the SANAD LMS platform and could not be
-   verified - the LMS repository is not available here - so it was **removed** from the site.
+   The **SANAD LMS** platform test count was also verified locally on 13 Dec 2026
+   in `Desktop\learning platform`: **575 API tests** (Jest, 57 suites passed, 41.6 s)
+   + **362 web tests** (Vitest, 28 files passed, 2.55 s) = **937 automated tests**.
+   The LMS case study (`docs/CASE-STUDY-EN.md`) says 909 (575 API + 334 web) - that web
+   figure is from an older run, so the site and CV use the freshly measured 937.
+   The earlier **812** figure (517 API + 295 UI) could not be reproduced and stays removed.
 3. **Certificate count is computed** in `app.js` from `certificates.items.length`
    (`"compute": "certificates"` in `data/site.json`), so the hero number always matches the list.
 
@@ -37,6 +41,8 @@ Sources:
 | GH | GitHub API `api.github.com/users/omarahameds2010-lab`, checked 13 Dec 2026: `public_repos: 32` |
 | OLD | Previous portfolio content in this repository (`app.js` before this redesign) |
 | CERT | `Desktop\Certificates` - certificate screenshots |
+| O13 | Omar directly, 13 Dec 2026: age 16, school Ibn Atta Allah, phone 01156245502, LinkedIn `linkedin.com/in/omar-ase` (the URL in P3/P5 is the old one) |
+| LP | `Desktop\learning platform` - SANAD LMS repository; `docs/CASE-STUDY-EN.md` plus local Jest and Vitest runs on 13 Dec 2026 |
 
 ## Numbers on the site
 
@@ -44,6 +50,7 @@ Sources:
 | --- | --- | --- |
 | 32 public repositories | hero stat | GH (`public_repos: 32` on 13 Dec 2026). |
 | 225 automated tests | hero stat, SANAD RAG | SR, verified by running the suite (see decision 2). |
+| 937 automated tests (575 API + 362 web) | SANAD LMS project card, CV | LP, verified by running both suites on 13 Dec 2026 (see decision 2). |
 | 0.9498 Recall@5 | hero stat, SANAD RAG | SR, Benchmark v1 (319 questions, 544 chunks). |
 | 319 benchmark questions | SANAD RAG | SR, `BENCHMARK_V1.md`. |
 | 39 verified classical sources | SANAD RAG | SR (`corpus_manifest.json`; benchmark doc says 39 sources). The 71,124-point live index is documented in SR but intentionally not displayed. |
@@ -59,12 +66,15 @@ Sources:
 | SANAD is used by real teachers and students | P2, P3 ("Active with real educators and students, backed by verified student reviews") |
 | AI essay evaluation is human-in-the-loop (teacher approves grade) | P3 |
 | Server-managed timers, progression locking, JWT + HMAC, PostgreSQL RLS | P3 |
-| 18 years old, Cairo | P1, P2, P5 |
+| FORCE RLS with a non-superuser app role; Argon2id hashing; rotating refresh tokens with reuse detection; HMAC-chained audit log; double-entry payment ledger (Paymob, Fawry) | LP (`docs/CASE-STUDY-EN.md`) |
+| 16 years old, Cairo | Corrected by Omar on 13 Dec 2026 (the older profile documents P1, P2, P5 said 18 - they are outdated) |
 | MUN delegate, UNCSW, SBOA Magnus MUN 2026 (UN Women, GYDI), Nov-Dec 2026 | P4, P3, P1 |
 | JPLP third cohort, National Training Academy | P1 |
 | DECI Level One graduate, MCIT x Udacity, Nov 2025 | OLD, P4, P5 |
 | MERIDIAN team lead and main developer | P3 |
 | 20 certificates and their issuers/dates | P4 (18 entries), OLD (WordPress, Excel) |
+| School: Ibn Atta Allah; phone +20 115 624 5502 (CV only, not the public site) | O13 |
+| LinkedIn `linkedin.com/in/omar-ase` | O13 (site + CV) |
 
 ## Still open - Omar decides
 

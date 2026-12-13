@@ -154,9 +154,9 @@
             <p class="hero-sub" data-reveal>${esc(hero.sub)}</p>
             <div class="hero-actions" data-reveal>
               ${hero.actions.map((action) => `
-                <a class="btn ${action.style === "primary" ? "btn-primary" : "btn-ghost"}" href="${esc(action.href)}">
+                <a class="btn ${action.style === "primary" ? "btn-primary" : "btn-ghost"}" href="${esc(action.href)}"${action.download ? " download" : ""}>
                   <span>${esc(action.label)}</span>
-                  <span class="arrow" aria-hidden="true">${action.style === "primary" ? "&#8594;" : "&#8599;"}</span>
+                  <span class="arrow" aria-hidden="true">${action.download ? "&#8595;" : action.style === "primary" ? "&#8594;" : "&#8599;"}</span>
                 </a>`).join("")}
             </div>
             <ul class="hero-chips" data-reveal>
@@ -446,7 +446,7 @@
           </div>
           <div class="footer-links">
             <a href="https://github.com/omarahameds2010-lab" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://linkedin.com/in/omar-ahmed-7b97613b1" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://www.linkedin.com/in/omar-ase" target="_blank" rel="noopener">LinkedIn</a>
             <a href="mailto:${esc(contact.email)}">Email</a>
             <button type="button" data-top>Back to top</button>
           </div>

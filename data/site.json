@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Omar Ahmed - Arabic-first AI systems architect",
-    "description": "Omar Ahmed is an 18-year-old AI systems architect in Cairo and the founder of SANAD: a multi-tenant learning platform and an evidence-first Arabic RAG engine used by real teachers and students.",
+    "description": "Omar Ahmed is a 16-year-old AI systems architect in Cairo and the founder of SANAD: a multi-tenant learning platform and an evidence-first Arabic RAG engine used by real teachers and students.",
     "ogTitle": "Omar Ahmed - Arabic-first AI, built to show its work",
     "ogDescription": "Founder of SANAD. Multi-tenant EdTech infrastructure, Arabic retrieval, and measured AI - built in Cairo.",
     "ogImage": "images/og-cover.png",
@@ -21,10 +21,11 @@
     "nameLast": "Ahmed",
     "arabic": "سَنَد",
     "taglineHtml": "I build Arabic-first AI that has to <em>show its work</em>.",
-    "sub": "Eighteen, based in Cairo. I design and ship systems where the hard part is trust: a multi-tenant learning platform and an evidence-first Arabic retrieval engine, used by real teachers and students.",
+    "sub": "Sixteen, based in Cairo. I design and ship systems where the hard part is trust: a multi-tenant learning platform and an evidence-first Arabic retrieval engine, used by real teachers and students.",
     "actions": [
       { "label": "Explore the work", "href": "#work", "style": "primary" },
-      { "label": "Start a conversation", "href": "#contact", "style": "ghost" }
+      { "label": "Start a conversation", "href": "#contact", "style": "ghost" },
+      { "label": "Download CV", "href": "assets/Omar_Ahmed_CV.pdf", "style": "ghost", "download": true }
     ],
     "chips": ["Arabic-first RAG", "Multi-tenant SaaS", "Evaluation-first", "Founder"],
     "stats": [
@@ -47,7 +48,7 @@
   ],
   "about": {
     "label": "The short version",
-    "titleHtml": "Eighteen, in Cairo, building for the <em>long term</em>.",
+    "titleHtml": "Sixteen, in Cairo, building for the <em>long term</em>.",
     "paragraphs": [
       "I started with small web builds and school projects, then client work, then systems that could not be allowed to fail quietly: a medical clinic platform, a smart-home security project for Egypt's Digital Cubs initiative, a market terminal, and SANAD - the one I keep returning to.",
       "SANAD began with a question: can an AI tutor for Arabic students be useful without inventing things? Answering it meant building the unglamorous parts too - row-level tenant isolation, server-enforced exam timers, a retrieval engine measured against a golden set, and a knowledge base where every answer can point back to a source.",
@@ -69,18 +70,18 @@
       {
         "id": "sanad-platform",
         "kicker": "01 - The platform",
-        "name": "SANAD Learning Platform",
+        "name": "SANAD LMS",
         "subtitle": "Multi-tenant EdTech infrastructure",
-        "desc": "A production learning platform for Egyptian secondary students and their teachers. Each educator runs an isolated workspace with its own identity, while students follow a server-enforced path: lesson, assignment, exam.",
+        "desc": "A multi-tenant learning platform built for Egyptian teachers: one core system, each teacher running an independent branded space, an Arabic-first student journey, and an AI study companion grounded in the teacher's own material.",
         "points": [
-          "AI-assisted essay evaluation with human-in-the-loop grading: the model scores against a rubric and flags knowledge gaps, but the teacher approves the final grade.",
-          "Assessment integrity: server-managed timers that survive page reloads, server-side progression locking, JWT + HMAC security, and PostgreSQL Row-Level Security for tenant isolation.",
-          "A complete publishing suite: course and lesson builder, teacher analytics, verified student certificates, and full Arabic RTL / English LTR support."
+          "Row-Level Security with FORCE RLS and a non-superuser app role: even if application code forgets a tenant filter, PostgreSQL will not return another tenant's rows.",
+          "A hardened identity layer: Argon2id password hashing, rotating refresh tokens with reuse detection, and an HMAC-chained, tamper-evident audit log with on-demand verification.",
+          "Teacher tooling end to end: course and lesson builder, grading queues, analytics, certificates with public verification, and a double-entry payment ledger (Paymob, Fawry)."
         ],
         "metrics": [
-          { "value": "HITL", "label": "teacher-approved grading" },
-          { "value": "RLS", "label": "row-level tenant isolation" },
-          { "value": "Live", "label": "real teachers and students" }
+          { "value": "937", "label": "automated tests (575 API + 362 web)" },
+          { "value": "RLS", "label": "database-enforced isolation" },
+          { "value": "Live", "label": "teachers and students" }
         ],
         "stack": ["Next.js", "React", "TypeScript", "NestJS", "Prisma", "PostgreSQL", "Redis", "BullMQ", "Docker"],
         "links": [
@@ -622,7 +623,7 @@
     "location": "Cairo, Egypt",
     "links": [
       { "label": "GitHub", "url": "https://github.com/omarahameds2010-lab" },
-      { "label": "LinkedIn", "url": "https://linkedin.com/in/omar-ahmed-7b97613b1" }
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/omar-ase" }
     ]
   },
   "footer": {
