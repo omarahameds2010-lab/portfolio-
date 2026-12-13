@@ -8,7 +8,8 @@ Ideas for the next iterations. Nothing here is a promise; it is a queue.
 - [ ] Resolve the metric disagreements listed in `data/facts.md` and update the hero stats.
 - [ ] Publish the SANAD paper / Hugging Face benchmark, then set `research.enabled: true` in `data/site.json`.
 - [ ] Add a SANAD live demo link (or a short screen recording) once the platform has a public URL.
-- [ ] Add one case study per flagship: problem, constraints, architecture diagram, measured before/after.
+- [x] SANAD LMS case study section on the site: problem, isolation, identity, money, verified test counts, honest limits (from `docs/CASE-STUDY-EN.md`).
+- [ ] SANAD RAG case study (benchmark method, ablations, what was rejected and why).
 - [ ] Add real testimonials from teachers or students (only with permission, never invented).
 - [ ] Keep the archive current: every new public repo becomes one row in `projects.archive`.
 

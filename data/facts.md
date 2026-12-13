@@ -50,7 +50,7 @@ Sources:
 | --- | --- | --- |
 | 32 public repositories | hero stat | GH (`public_repos: 32` on 13 Dec 2026). |
 | 225 automated tests | hero stat, SANAD RAG | SR, verified by running the suite (see decision 2). |
-| 937 automated tests (575 API + 362 web) | SANAD LMS project card, CV | LP, verified by running both suites on 13 Dec 2026 (see decision 2). |
+| 937 automated tests (575 API + 362 web) | SANAD LMS project card, case study section, CV | LP, verified by running both suites on 13 Dec 2026 (see decision 2). |
 | 0.9498 Recall@5 | hero stat, SANAD RAG | SR, Benchmark v1 (319 questions, 544 chunks). |
 | 319 benchmark questions | SANAD RAG | SR, `BENCHMARK_V1.md`. |
 | 39 verified classical sources | SANAD RAG | SR (`corpus_manifest.json`; benchmark doc says 39 sources). The 71,124-point live index is documented in SR but intentionally not displayed. |
@@ -80,12 +80,14 @@ Sources:
 
 ## Still open - Omar decides
 
-1. **Certificate count.** P1 says 21 verified certificates; the data list has 20 (P4 lists 18, OLD adds 2). The site now shows the computed list count, so it is always honest about what is listed - add the missing certificate to reach 21.
+1. **Certificate count.** P1 says 21 verified certificates; the data list has 20 (P4 lists 18, OLD adds 2). The site shows the computed list count. **20 is the provable number** - every entry has a screenshot in `Desktop\Certificates`; 21 is only claimed in P1. Send the 21st file and it is added automatically.
 2. **Knowledge base size.** P1: 15,898 memory items. P3: 39 sources / 71,000+ vector points / 649+ memory entries. SR now holds 71,124 live points. Not shown on the site.
 3. **Latency.** SR: p50 0.0238 s for Benchmark v1 (isolated 544-chunk index); live-collection figures are ~0.23 s. Never shown on the site.
 4. **LinkedIn followers.** P1: 3,150+. P2: 3,200+. Not shown.
 5. **Coursera Business Analysis credential ID.** OLD: `87EMP8I564TY`. P4: `87EMP81564TY`. Site uses `87EMP81564TY` (the verify link returns 200).
 6. **Removed untraceable claims from OLD:** "Final 5 national competition", "1st paid client delivered", "30+ repositories", "7 certificates", and the old unverified LMS test count.
+7. **"Final 5" in a national competition:** Omar mentioned it may be provable. It is not on the site or CV until a link or certificate is provided.
+8. **Academics:** expected grades and any IELTS/SAT date are not known yet - Omar decides what to publish.
 
 ## Certificate image inventory (`Desktop\Certificates`, 19 files)
 
