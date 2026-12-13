@@ -10,6 +10,7 @@
   },
   "nav": [
     { "id": "work", "label": "Work" },
+    { "id": "case-study", "label": "Case study" },
     { "id": "projects", "label": "Projects" },
     { "id": "certificates", "label": "Certificates" },
     { "id": "about", "label": "About" },
@@ -109,6 +110,43 @@
           { "label": "sanad-rag on GitHub", "url": "https://github.com/omarahameds2010-lab/sanad-rag" }
         ]
       }
+    ]
+  },
+  "caseStudy": {
+    "label": "Case study - SANAD LMS",
+    "titleHtml": "Every teacher gets their <em>own space</em>.",
+    "desc": "The platform behind SANAD, shown through the decisions that were hard: isolation, identity, money.",
+    "kicker": "SANAD LMS - multi-tenant EdTech infrastructure",
+    "context": "A typical Egyptian teacher runs a course through WhatsApp groups, Facebook pages and recorded YouTube videos. That stack cannot answer who enrolled or paid, cannot run a timed exam with limited attempts, and cannot issue a certificate a parent can verify. SANAD LMS replaces it with one platform where each teacher runs an independent branded space - without forking the codebase.",
+    "lead": "The interesting part is not the course player. It is making many teachers share one database and still never see each other's rows - and keeping that true when code, tests and humans all make mistakes.",
+    "pillars": [
+      {
+        "title": "Isolation enforced by the database",
+        "body": "Shared database, tenant_id on every row, PostgreSQL FORCE Row-Level Security, and a runtime role that is neither the table owner nor a superuser and cannot bypass RLS. Even if application code forgets a tenant filter, the database will not return another tenant's rows. A Prisma extension sets the tenant inside a short transaction on every pooled connection - and a query without a tenant context is refused instead of silently running unscoped."
+      },
+      {
+        "title": "Identity that survives a database dump",
+        "body": "Argon2id password hashing; refresh tokens stored only as hashes and rotated on every use; reuse detection that revokes the whole token family and writes a critical security event; and an HMAC-chained audit log with an on-demand verification endpoint that reports the first broken entry."
+      },
+      {
+        "title": "Money without double-spend",
+        "body": "Idempotency keys on every financial mutation, a double-entry ledger as the source of truth, HMAC-verified payment webhooks settled in a single transaction, and a database-level partial unique index that fixed a real certificate race found in the first live run."
+      }
+    ],
+    "principles": ["One clear next step", "The server owns the clock", "Arabic-first RTL", "No invented numbers in the UI"],
+    "metrics": [
+      { "value": "937", "label": "automated tests (575 API + 362 web)" },
+      { "value": "57", "label": "API test suites" },
+      { "value": "28", "label": "web test files" },
+      { "value": "FORCE RLS", "label": "non-superuser runtime" }
+    ],
+    "stack": ["Next.js 15", "NestJS 10", "PostgreSQL + Prisma", "Redis + Bull", "FastAPI (SANAD RAG)", "Paymob / Fawry"],
+    "limitsTitle": "Honest limits",
+    "limits": [
+      "The audit chain is tamper-evident, not tamper-proof against an attacker who also controls the server secret.",
+      "The API currently runs on a laptop behind a tunnel; a stable hosted API is the next step.",
+      "Supabase is a verified standby database - the runtime was deliberately reverted to local after the session pooler proved too slow.",
+      "The demo plays unlisted YouTube, so the protected video pipeline is not exercised end to end."
     ]
   },
   "research": {

@@ -127,7 +127,7 @@
 
   /* ---------------- rendering ---------------- */
   function render(data) {
-    const { hero, about, flagship, research, projects, certificates, experience, skills, languages, events, contact, footer } = data;
+    const { hero, about, flagship, caseStudy, research, projects, certificates, experience, skills, languages, events, contact, footer } = data;
 
     /* nav */
     const navMarkup = (item, index) =>
@@ -243,13 +243,53 @@
       </div>`;
     }
 
+    /* case study */
+    const caseSection = $("#case-study");
+    if (caseSection && caseStudy) {
+      caseSection.innerHTML = `<div class="wrap">
+        ${sectionHead("03", caseStudy.label, caseStudy.titleHtml, esc(caseStudy.desc))}
+        <article class="case-study" data-reveal>
+          <div class="case-intro">
+            <p class="case-context">${esc(caseStudy.context)}</p>
+            <p class="case-lede">${esc(caseStudy.lead)}</p>
+          </div>
+          <div class="case-pillars">
+            ${caseStudy.pillars.map((pillar, index) => `
+              <div class="case-pillar">
+                <span class="case-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+                <h3>${esc(pillar.title)}</h3>
+                <p>${esc(pillar.body)}</p>
+              </div>`).join("")}
+          </div>
+          <div class="case-lower">
+            <div class="case-notes">
+              <div class="case-note-block">
+                <p class="case-subhead">Product principles</p>
+                <ul class="case-principles">${caseStudy.principles.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
+              </div>
+              <div class="case-note-block">
+                <p class="case-subhead">${esc(caseStudy.limitsTitle)}</p>
+                <ul class="case-limits">${caseStudy.limits.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
+              </div>
+            </div>
+            <div class="case-side">
+              <div class="metric-stack">
+                ${caseStudy.metrics.map((metric) => `<div class="metric"><b>${esc(metric.value)}</b><span>${esc(metric.label)}</span></div>`).join("")}
+              </div>
+              <div class="tag-row">${tagList(caseStudy.stack)}</div>
+            </div>
+          </div>
+        </article>
+      </div>`;
+    }
+
     /* research - behind a flag */
     const researchSection = $("#research");
     if (researchSection) {
       if (research && research.enabled) {
         researchSection.hidden = false;
         researchSection.innerHTML = `<div class="wrap">
-          ${sectionHead("03", research.label, research.titleHtml, esc(research.desc))}
+          ${sectionHead("04", research.label, research.titleHtml, esc(research.desc))}
           <div class="research-list" data-reveal>
             ${research.items.map((item) => `
               <article class="research-item">
@@ -271,7 +311,7 @@
     if (projectsSection) {
       const spans = ["span-7", "span-5", "span-5", "span-7", "span-6", "span-6"];
       projectsSection.innerHTML = `<div class="wrap">
-        ${sectionHead("04", projects.label, projects.titleHtml, esc(projects.desc))}
+        ${sectionHead("05", projects.label, projects.titleHtml, esc(projects.desc))}
         <div class="featured-grid">
           ${projects.featured.map((project, index) => `
             <article class="project-card ${spans[index % spans.length]}" data-reveal>
@@ -345,7 +385,7 @@
     const certSection = $("#certificates");
     if (certSection) {
       certSection.innerHTML = `<div class="wrap">
-        ${sectionHead("05", certificates.label, certificates.titleHtml, esc(certificates.desc))}
+        ${sectionHead("06", certificates.label, certificates.titleHtml, esc(certificates.desc))}
         <div class="cert-toolbar" data-reveal>
           <div class="filter-row" id="certFilters" role="group" aria-label="Filter certificates">
             ${certificates.filters.map((filter) => `<button class="filter-btn" type="button" data-filter="${esc(filter.id)}" aria-pressed="${filter.id === "all"}">${esc(filter.label)}</button>`).join("")}
@@ -379,7 +419,7 @@
     const experienceSection = $("#experience");
     if (experienceSection) {
       experienceSection.innerHTML = `<div class="wrap">
-        ${sectionHead("06", experience.label, experience.titleHtml)}
+        ${sectionHead("07", experience.label, experience.titleHtml)}
         <ol class="xp-list">
           ${experience.items.map((item) => `
             <li class="xp-row" data-reveal>
@@ -401,7 +441,7 @@
     const skillsSection = $("#skills");
     if (skillsSection) {
       skillsSection.innerHTML = `<div class="wrap">
-        ${sectionHead("07", skills.label, skills.titleHtml, esc(skills.desc))}
+        ${sectionHead("08", skills.label, skills.titleHtml, esc(skills.desc))}
         <div class="skills-grid" data-reveal>
           ${skills.groups.map((group) => `
             <div class="skill-group">
@@ -420,7 +460,7 @@
     const contactSection = $("#contact");
     if (contactSection) {
       contactSection.innerHTML = `<div class="contact-card" data-reveal>
-        <p class="section-label"><span class="section-index">08</span><span>${esc(contact.label)}</span></p>
+        <p class="section-label"><span class="section-index">09</span><span>${esc(contact.label)}</span></p>
         <h2 class="contact-title">${contact.titleHtml}</h2>
         <p class="contact-desc">${esc(contact.desc)}</p>
         <div class="contact-actions">
