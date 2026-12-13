@@ -1,0 +1,633 @@
+{
+  "meta": {
+    "title": "Omar Ahmed - Arabic-first AI systems architect",
+    "description": "Omar Ahmed is an 18-year-old AI systems architect in Cairo and the founder of SANAD: a multi-tenant learning platform and an evidence-first Arabic RAG engine used by real teachers and students.",
+    "ogTitle": "Omar Ahmed - Arabic-first AI, built to show its work",
+    "ogDescription": "Founder of SANAD. Multi-tenant EdTech infrastructure, Arabic retrieval, and measured AI - built in Cairo.",
+    "ogImage": "images/og-cover.png",
+    "url": "https://omarahameds2010-lab.github.io/portfolio-/",
+    "themeColor": "#070709"
+  },
+  "nav": [
+    { "id": "work", "label": "Work" },
+    { "id": "projects", "label": "Projects" },
+    { "id": "certificates", "label": "Certificates" },
+    { "id": "about", "label": "About" },
+    { "id": "contact", "label": "Contact" }
+  ],
+  "hero": {
+    "eyebrow": "Cairo, Egypt - AI systems architect - founder of SANAD",
+    "nameFirst": "Omar",
+    "nameLast": "Ahmed",
+    "arabic": "سَنَد",
+    "taglineHtml": "I build Arabic-first AI that has to <em>show its work</em>.",
+    "sub": "Eighteen, based in Cairo. I design and ship systems where the hard part is trust: a multi-tenant learning platform and an evidence-first Arabic retrieval engine, used by real teachers and students.",
+    "actions": [
+      { "label": "Explore the work", "href": "#work", "style": "primary" },
+      { "label": "Start a conversation", "href": "#contact", "style": "ghost" }
+    ],
+    "chips": ["Arabic-first RAG", "Multi-tenant SaaS", "Evaluation-first", "Founder"],
+    "stats": [
+      { "value": "32", "label": "public repositories" },
+      { "value": "225", "label": "automated tests in SANAD RAG" },
+      { "value": "0.9498", "label": "Recall@5, Benchmark v1 (319 q)" },
+      { "value": "auto", "compute": "certificates", "label": "certificates on record" }
+    ],
+    "status": "Open to internships, research collaborations and selected freelance work",
+    "location": "Cairo, Egypt"
+  },
+  "marquee": [
+    "ARABIC-FIRST RAG",
+    "MULTI-TENANT EDTECH",
+    "812 AUTOMATED TESTS",
+    "RECALL@5 0.8852",
+    "CAIRO, EGYPT",
+    "PUBLIC REPOSITORIES 32",
+    "EVIDENCE OVER VIBES"
+  ],
+  "about": {
+    "label": "The short version",
+    "titleHtml": "Eighteen, in Cairo, building for the <em>long term</em>.",
+    "paragraphs": [
+      "I started with small web builds and school projects, then client work, then systems that could not be allowed to fail quietly: a medical clinic platform, a smart-home security project for Egypt's Digital Cubs initiative, a market terminal, and SANAD - the one I keep returning to.",
+      "SANAD began with a question: can an AI tutor for Arabic students be useful without inventing things? Answering it meant building the unglamorous parts too - row-level tenant isolation, server-enforced exam timers, a retrieval engine measured against a golden set, and a knowledge base where every answer can point back to a source.",
+      "Teachers use the platform. Students use it. That is the part I care about: not the demo, the Tuesday morning when someone depends on it."
+    ],
+    "pullQuote": "An AI system is only as good as the evidence it can show.",
+    "timeline": [
+      { "year": "2024", "title": "First shipped builds", "desc": "Small web projects, school work, and the habit of finishing what I start." },
+      { "year": "2025", "title": "From exercises to products", "desc": "Client work, the Digital Egypt Cubs program, and early AI experiments." },
+      { "year": "2026", "title": "Systems with users", "desc": "SANAD in production, 32 public repositories, MUN, and measured Arabic retrieval." },
+      { "year": "NEXT", "title": "Infrastructure, not demos", "desc": "Sovereign Arabic AI infrastructure that serves millions of students and teachers." }
+    ]
+  },
+  "flagship": {
+    "label": "Flagship - SANAD",
+    "titleHtml": "One name, two hard problems.",
+    "desc": "SANAD is both a learning platform for real classrooms and the Arabic retrieval engine underneath it. The platform has to be safe; the engine has to be honest.",
+    "cards": [
+      {
+        "id": "sanad-platform",
+        "kicker": "01 - The platform",
+        "name": "SANAD Learning Platform",
+        "subtitle": "Multi-tenant EdTech infrastructure",
+        "desc": "A production learning platform for Egyptian secondary students and their teachers. Each educator runs an isolated workspace with its own identity, while students follow a server-enforced path: lesson, assignment, exam.",
+        "points": [
+          "AI-assisted essay evaluation with human-in-the-loop grading: the model scores against a rubric and flags knowledge gaps, but the teacher approves the final grade.",
+          "Assessment integrity: server-managed timers that survive page reloads, server-side progression locking, JWT + HMAC security, and PostgreSQL Row-Level Security for tenant isolation.",
+          "A complete publishing suite: course and lesson builder, teacher analytics, verified student certificates, and full Arabic RTL / English LTR support."
+        ],
+        "metrics": [
+          { "value": "HITL", "label": "teacher-approved grading" },
+          { "value": "RLS", "label": "row-level tenant isolation" },
+          { "value": "Live", "label": "real teachers and students" }
+        ],
+        "stack": ["Next.js", "React", "TypeScript", "NestJS", "Prisma", "PostgreSQL", "Redis", "BullMQ", "Docker"],
+        "links": [
+          { "label": "SANAD on GitHub", "url": "https://github.com/omarahameds2010-lab" }
+        ]
+      },
+      {
+        "id": "sanad-rag",
+        "kicker": "02 - The engine",
+        "name": "SANAD Arabic RAG",
+        "subtitle": "Sovereign Arabic-first retrieval and evaluation",
+        "desc": "An evaluation-first RAG and learning-memory engine built to reduce hallucination in Arabic educational and classical heritage content. Retrieval is Arabic-native: consonant-skeleton root matching, hamza-seat unification, Egyptian colloquial-to-MSA mapping, and hybrid search.",
+        "points": [
+          "Benchmark v1 (319 questions over 18 sources, 544-chunk isolated index): Recall@5 0.9498 with BAAI/bge-m3, retrieval-only, top-k=5 - the frozen reference run in the repo's docs/benchmark_results.md.",
+          "Hybrid retrieval over 39 verified classical sources in the live library, with cross-encoder reranking available as a configurable arm.",
+          "Evidence-first output: extractive citations with source hashes (SHA-256 manifest) and an interactive bilingual evidence explorer."
+        ],
+        "metrics": [
+          { "value": "0.9498", "label": "Recall@5 - Benchmark v1" },
+          { "value": "319", "label": "benchmark questions" },
+          { "value": "39", "label": "verified classical sources" }
+        ],
+        "stack": ["Python", "FastAPI", "Qdrant", "SQLite", "Hybrid search (BM25 + dense)", "Cross-encoder reranking", "Docker", "GitHub Actions"],
+        "links": [
+          { "label": "sanad-rag on GitHub", "url": "https://github.com/omarahameds2010-lab/sanad-rag" }
+        ]
+      }
+    ]
+  },
+  "research": {
+    "enabled": false,
+    "label": "Research",
+    "titleHtml": "Work that can be <em>checked</em>.",
+    "desc": "Preprints, benchmarks, and reproducible evaluation artifacts.",
+    "items": [
+      {
+        "title": "SANAD: An Evaluation-First Pipeline for Arabic Retrieval",
+        "type": "Paper",
+        "status": "TODO - manuscript link",
+        "url": null
+      },
+      {
+        "title": "SANAD Arabic Retrieval Benchmark",
+        "type": "Hugging Face benchmark",
+        "status": "TODO - dataset link",
+        "url": null
+      }
+    ]
+  },
+  "projects": {
+    "label": "Selected projects",
+    "titleHtml": "Depth over a <em>highlight reel</em>.",
+    "desc": "Outside SANAD, these are the builds that taught me something I still use. The archive below holds the rest.",
+    "featured": [
+      {
+        "id": "meridian",
+        "index": "01",
+        "name": "MERIDIAN",
+        "category": "Web - Market terminal",
+        "desc": "A bilingual real-time market terminal with 30-day charts, SMA20, RSI, volatility, sentiment, and an assistant strictly scoped to explain what is on screen - no price predictions. I led the sprint team from architecture to deployment.",
+        "tags": ["React", "Live APIs", "Technical analysis"],
+        "url": "https://omarahameds2010-lab.github.io/MERIDIAN/",
+        "linkLabel": "Open the live terminal"
+      },
+      {
+        "id": "semantic-ai",
+        "index": "02",
+        "name": "Semantic Communication AI",
+        "category": "AI research - PyTorch",
+        "desc": "A VQ-VAE system that compresses IoT signals into a 9-bit codebook index: 99.95% data compression, ~15,000x bit reduction, 34.16 dB average SNR across periodic and noisy signals.",
+        "tags": ["PyTorch", "VQ-VAE", "Signal processing"],
+        "url": "https://github.com/omarahameds2010-lab/Ultra-Efficient-Semantic-Communication",
+        "linkLabel": "Read the source"
+      },
+      {
+        "id": "cv-studio",
+        "index": "03",
+        "name": "CV Studio",
+        "category": "Web - SaaS product",
+        "desc": "A CV builder with a multi-step wizard, live preview, six templates, AI writing help, and a dashboard for managing several CVs.",
+        "tags": ["Next.js", "TypeScript", "Product"],
+        "url": "https://cv-studio-woad-beta.vercel.app/",
+        "linkLabel": "Open CV Studio",
+        "image": "images/cv-studio-cover.webp"
+      },
+      {
+        "id": "arabic-platform",
+        "index": "04",
+        "name": "Arabic Learning Platform",
+        "category": "Education - Full-stack",
+        "desc": "A complete RTL Arabic learning platform gifted to a teacher: authentication, admin and student dashboards, an exam engine, and protected video.",
+        "tags": ["HTML", "CSS", "JavaScript", "RTL"],
+        "url": "https://github.com/omarahameds2010-lab/Saleh-Arabic-Platform",
+        "linkLabel": "View the repository"
+      },
+      {
+        "id": "smart-home",
+        "index": "05",
+        "name": "Secure Smart Home Eco-System",
+        "category": "Security - IoT graduation project",
+        "desc": "My Digital Egypt Cubs graduation project: a Flask API, ESP32 biometric access, an energy calculator, and a safety circuit designed around the CIA triad.",
+        "tags": ["Flask", "ESP32", "IoT security"],
+        "url": "https://github.com/omarahameds2010-lab/-smart-home-ecosystem",
+        "linkLabel": "View the repository"
+      },
+      {
+        "id": "omar-os",
+        "index": "06",
+        "name": "OmarOS v2.0",
+        "category": "Web - Experimental interface",
+        "desc": "A browser-based operating system as a portfolio: draggable windows, a terminal emulator, Snake, a music player, and a skills radar.",
+        "tags": ["Canvas", "JavaScript", "Creative UI"],
+        "url": "https://omarahameds2010-lab.github.io/omar-os/",
+        "linkLabel": "Boot OmarOS"
+      }
+    ],
+    "archiveLabel": "The archive",
+    "archiveTitleHtml": "Every other <em>build</em>.",
+    "archiveDesc": "Public repositories, client work, and experiments. Search by name, stack, or problem.",
+    "filters": [
+      { "id": "all", "label": "All" },
+      { "id": "web", "label": "Web" },
+      { "id": "ai", "label": "AI & ML" },
+      { "id": "education", "label": "Education" },
+      { "id": "security", "label": "Security" },
+      { "id": "tools", "label": "Tools" },
+      { "id": "ecommerce", "label": "E-commerce" },
+      { "id": "data", "label": "Data" }
+    ],
+    "archive": [
+      {
+        "name": "LinguaStory",
+        "desc": "A React English-learning app built around collaborative AI storytelling, with XP, streaks, and daily challenges.",
+        "tags": ["React", "AI", "Education"],
+        "cats": ["web", "ai", "education"],
+        "mark": "LS",
+        "url": "https://github.com/omarahameds2010-lab/LinguaStory"
+      },
+      {
+        "name": "AI Code Review Assistant",
+        "desc": "An automated code review service with a modular NestJS backend, Swagger docs, JWT auth, and vector-backed context retrieval.",
+        "tags": ["NestJS", "TypeScript", "LLM"],
+        "cats": ["ai", "tools"],
+        "mark": "CR",
+        "url": "https://github.com/omarahameds2010-lab/ai-code-review-assistant"
+      },
+      {
+        "name": "Wave Streetwear Platform",
+        "desc": "A full-stack e-commerce platform for the Wave streetwear brand, powered by a Node.js and MongoDB Atlas API.",
+        "tags": ["Node.js", "MongoDB", "E-commerce"],
+        "cats": ["web", "ecommerce"],
+        "mark": "WV",
+        "url": "https://github.com/omarahameds2010-lab/wave-store"
+      },
+      {
+        "name": "OmarPizza Ultimate",
+        "desc": "A restaurant app with a live cart, order tracking, and an admin dashboard hardened against XSS, SQL injection, and brute force.",
+        "tags": ["Node.js", "Security", "Full-stack"],
+        "cats": ["web", "security"],
+        "mark": "OP",
+        "url": "https://github.com/omarahameds2010-lab/OmarPizza"
+      },
+      {
+        "name": "Medical Clinic Website",
+        "desc": "A live medical clinic website and my first paid client project - designed, built, and delivered end to end.",
+        "tags": ["HTML", "CSS", "Client work"],
+        "cats": ["web"],
+        "mark": "MC",
+        "url": "https://github.com/omarahameds2010-lab/dr-ahmed-website"
+      },
+      {
+        "name": "Python Basics Course",
+        "desc": "A beginner Python course covering variables, strings, data types, conditionals, loops, and functions.",
+        "tags": ["Python", "Education"],
+        "cats": ["education", "tools"],
+        "mark": "PY",
+        "url": "https://github.com/omarahameds2010-lab/python-Basics"
+      },
+      {
+        "name": "Arabic Learning Platform v2",
+        "desc": "A refined second version with an updated design system, cleaner navigation, and smoother student flows.",
+        "tags": ["HTML", "CSS", "RTL"],
+        "cats": ["web", "education"],
+        "mark": "AR2",
+        "url": "https://github.com/omarahameds2010-lab/Saleh--Arabic--Platform"
+      },
+      {
+        "name": "Portfolio Extreme V.3",
+        "desc": "An earlier experimental portfolio exploring bold motion, dramatic UI effects, and creative front-end techniques.",
+        "tags": ["HTML", "CSS", "Creative UI"],
+        "cats": ["web"],
+        "mark": "EX",
+        "url": "https://github.com/omarahameds2010-lab/OMAR--Portofolio-Extreme-V.3"
+      },
+      {
+        "name": "Portfolio CV",
+        "desc": "The bilingual CV-style portfolio that preceded this one, with skills, projects, certificates, and EN/AR support.",
+        "tags": ["HTML", "CSS", "Bilingual"],
+        "cats": ["web"],
+        "mark": "CV",
+        "url": "https://github.com/omarahameds2010-lab/portfolio-"
+      },
+      {
+        "name": "GH Bags",
+        "desc": "An e-commerce storefront for a bags brand with a clean product showcase and a simple shopping flow.",
+        "tags": ["E-commerce", "HTML", "CSS"],
+        "cats": ["web", "ecommerce"],
+        "mark": "GH",
+        "url": "https://github.com/omarahameds2010-lab/GH-Bags"
+      },
+      {
+        "name": "DOKAN LBS",
+        "desc": "A location-based storefront concept that connects local businesses with dynamic product listings.",
+        "tags": ["Web app", "Location-based"],
+        "cats": ["web", "ecommerce"],
+        "mark": "DK",
+        "url": "https://github.com/omarahameds2010-lab/DOKAN---LBS",
+        "live": "https://omarahameds2010-lab.github.io/DOKAN---LBS"
+      },
+      {
+        "name": "DOKAN LBS v2",
+        "desc": "A refined DOKAN build with a stronger UI and more complete product-management features.",
+        "tags": ["Web app", "JavaScript", "UI"],
+        "cats": ["web", "ecommerce"],
+        "mark": "DK2",
+        "url": "https://github.com/omarahameds2010-lab/DOKAN-LBS"
+      },
+      {
+        "name": "Cinematic Bike Race",
+        "desc": "A cinematic web experience built around bold visual storytelling and motion.",
+        "tags": ["Creative UI", "Motion"],
+        "cats": ["web"],
+        "mark": "BR",
+        "url": "https://github.com/omarahameds2010-lab/Cinematic-bike-race-"
+      },
+      {
+        "name": "Temperature Converter",
+        "desc": "A fast, focused utility for converting between temperature units without friction.",
+        "tags": ["JavaScript", "Utility"],
+        "cats": ["tools"],
+        "mark": "TC",
+        "url": "https://github.com/omarahameds2010-lab/temperature-converte-web"
+      },
+      {
+        "name": "Expenses Tracker",
+        "desc": "A personal finance tool for logging, categorizing, and summarizing everyday expenses.",
+        "tags": ["JavaScript", "Finance", "Data"],
+        "cats": ["tools", "data"],
+        "mark": "ET",
+        "url": "https://github.com/omarahameds2010-lab/cuddly-octo-system-Expanses-"
+      },
+      {
+        "name": "Codewars Live",
+        "desc": "A running log of algorithm challenges and Codewars solutions - practice made visible.",
+        "tags": ["Python", "Algorithms"],
+        "cats": ["education", "tools"],
+        "mark": "CW",
+        "url": "https://github.com/omarahameds2010-lab/Codewars-live"
+      }
+    ]
+  },
+  "certificates": {
+    "label": "Certificates",
+    "titleHtml": "The paper <em>trail</em>.",
+    "desc": "Verified courses, programs, and credentials. Filter by field; where a credential link exists, it is on the card.",
+    "filters": [
+      { "id": "all", "label": "All" },
+      { "id": "ai", "label": "AI & Data" },
+      { "id": "engineering", "label": "Engineering" },
+      { "id": "education", "label": "Education" },
+      { "id": "leadership", "label": "Leadership" },
+      { "id": "business", "label": "Business" },
+      { "id": "security", "label": "Security" }
+    ],
+    "items": [
+      {
+        "title": "Model United Nations Delegate - UNCSW",
+        "issuer": "SBOA Magnus MUN 2026 - UN Women & GYDI",
+        "date": "Dec 2026",
+        "cats": ["leadership"],
+        "credential": null,
+        "verify": null,
+        "image": "images/certificates/mun-uncsw.webp"
+      },
+      {
+        "title": "Social Media Certified",
+        "issuer": "HubSpot Academy",
+        "date": "Nov 2026 - expires Dec 2028",
+        "cats": ["business"],
+        "credential": "c6dc1ea5fd724ee1b3437838e783bf87",
+        "verify": null,
+        "image": "images/certificates/hubspot-social-media.webp"
+      },
+      {
+        "title": "AI for Business Professionals",
+        "issuer": "HP LIFE",
+        "date": "Feb 2026",
+        "cats": ["ai", "business"],
+        "credential": "4a549605-f2b4-4bca-9a26-c46dab00dc3b",
+        "verify": null,
+        "image": "images/certificates/hp-life-ai-for-business.webp"
+      },
+      {
+        "title": "Introduction to Artificial Intelligence",
+        "issuer": "Simplilearn SkillUP",
+        "date": "Nov 2026",
+        "cats": ["ai"],
+        "credential": "11090220",
+        "verify": null,
+        "image": "images/certificates/simplilearn-intro-ai.webp"
+      },
+      {
+        "title": "Cash Flow",
+        "issuer": "HP LIFE",
+        "date": "Apr 2026",
+        "cats": ["business"],
+        "credential": "b32ce1b9-24db-4da0-94ad-b7962508283e",
+        "verify": null,
+        "image": "images/certificates/hp-life-cash-flow.webp"
+      },
+      {
+        "title": "Business Analysis & Process Management",
+        "issuer": "Coursera",
+        "date": "Feb 2026",
+        "cats": ["business"],
+        "credential": "87EMP81564TY",
+        "verify": "https://coursera.org/verify/87EMP81564TY",
+        "image": "images/certificates/coursera-business-analysis.webp"
+      },
+      {
+        "title": "Wolfram Language Level 1 Certificate",
+        "issuer": "Wolfram U",
+        "date": "Nov 2026",
+        "cats": ["engineering"],
+        "credential": null,
+        "verify": null,
+        "image": "images/certificates/wolfram-level-one.webp"
+      },
+      {
+        "title": "An Elementary Introduction to the Wolfram Language",
+        "issuer": "Wolfram U",
+        "date": "Nov 2026",
+        "cats": ["engineering"],
+        "credential": null,
+        "verify": null,
+        "image": "images/certificates/wolfram-intro.webp"
+      },
+      {
+        "title": "Essential Labor Market Skills",
+        "issuer": "For9a - FORSA",
+        "date": "Nov 2026",
+        "cats": ["education", "business"],
+        "credential": "818811",
+        "verify": null,
+        "image": "images/certificates/forsa-labor-market.webp"
+      },
+      {
+        "title": "Deep Learning with PyTorch",
+        "issuer": "FreeAcademy.ai",
+        "date": "Dec 2026",
+        "cats": ["ai"],
+        "credential": "FA-2026-DLPB-493JJO",
+        "verify": null,
+        "image": "images/certificates/freeacademy-pytorch.webp"
+      },
+      {
+        "title": "SQL Architecture in the AI Era",
+        "issuer": "FreeAcademy.ai",
+        "date": "Dec 2026",
+        "cats": ["ai", "engineering"],
+        "credential": "FA-2026-SAAE-Y5OX0W",
+        "verify": null,
+        "image": "images/certificates/freeacademy-sql-architecture.webp"
+      },
+      {
+        "title": "Mathematics for AI",
+        "issuer": "FreeAcademy.ai",
+        "date": "Dec 2026",
+        "cats": ["ai"],
+        "credential": "FA-2026-MFA-TKCZLR",
+        "verify": null,
+        "image": "images/certificates/freeacademy-mathematics-ai.webp"
+      },
+      {
+        "title": "Idea Workshop - TED-Ed Educator Talks",
+        "issuer": "TED-Ed",
+        "date": "Dec 2026",
+        "cats": ["education", "leadership"],
+        "credential": null,
+        "verify": null,
+        "image": "images/certificates/ted-ed-idea-workshop.webp"
+      },
+      {
+        "title": "Electronic Contracts & Liability for System Errors",
+        "issuer": "HAMG Academy & Rights Defenders",
+        "date": "Nov 2026",
+        "cats": ["security", "business"],
+        "credential": "HAMG-2026-01719",
+        "verify": null,
+        "image": "images/certificates/hamg-electronic-contracts.webp"
+      },
+      {
+        "title": "Youth for Climate Action",
+        "issuer": "UNDP - Learning for Nature",
+        "date": "Sep 2026",
+        "cats": ["leadership", "education"],
+        "credential": null,
+        "verify": null,
+        "image": "images/certificates/undp-youth-climate.webp"
+      },
+      {
+        "title": "TOFAS International Test - JavaScript Level 1",
+        "issuer": "SprixEdTech",
+        "date": "Apr 2026",
+        "cats": ["engineering"],
+        "credential": "0019dc6452170eb02b735f19aff4524cd",
+        "verify": null,
+        "image": "images/certificates/tofas-javascript.webp"
+      },
+      {
+        "title": "Digital Egypt Cubs Initiative - Level One",
+        "issuer": "MCIT Egypt x Udacity",
+        "date": "Nov 2025",
+        "cats": ["engineering", "education"],
+        "credential": "RP7C69Q5",
+        "verify": "https://confirm.udacity.com/RP7C69Q5",
+        "image": "images/certificates/deci-level-one.webp"
+      },
+      {
+        "title": "One Million Prompters Initiative",
+        "issuer": "Dubai Future Foundation",
+        "date": "Mar 2026",
+        "cats": ["ai"],
+        "credential": null,
+        "verify": null,
+        "image": "images/certificates/one-million-prompters.webp"
+      },
+      {
+        "title": "Build a Free Website with WordPress",
+        "issuer": "Coursera",
+        "date": "Feb 2026",
+        "cats": ["engineering", "education"],
+        "credential": "9PD129TWX9NH",
+        "verify": "https://coursera.org/verify/9PD129TWX9NH",
+        "image": "images/certificates/coursera-wordpress.webp"
+      },
+      {
+        "title": "Getting Started with Microsoft Excel",
+        "issuer": "Coursera",
+        "date": "Feb 2026",
+        "cats": ["business"],
+        "credential": "48ZU8RWGPWJ9",
+        "verify": "https://coursera.org/verify/48ZU8RWGPWJ9",
+        "image": "images/certificates/coursera-excel.webp"
+      }
+    ]
+  },
+  "experience": {
+    "label": "Experience & leadership",
+    "titleHtml": "Rooms, teams, and <em>responsibilities</em>.",
+    "items": [
+      {
+        "period": "2026 - present",
+        "role": "Founder & AI Systems Architect",
+        "org": "SANAD",
+        "desc": "Building multi-tenant learning infrastructure and an Arabic RAG engine used by teachers and students; 812 automated tests across the platform."
+      },
+      {
+        "period": "Jul 2026 - present",
+        "role": "Team Lead & Main Developer",
+        "org": "MERIDIAN",
+        "desc": "Led a sprint team from architecture to live deployment of a bilingual market terminal."
+      },
+      {
+        "period": "Nov - Dec 2026",
+        "role": "Delegate, UNCSW",
+        "org": "SBOA Magnus MUN 2026 - UN Women & GYDI",
+        "desc": "Negotiated resolutions and worked with international delegates on gender equality and education access."
+      },
+      {
+        "period": "2026",
+        "role": "Accepted - third cohort",
+        "org": "Junior Presidential Leadership Program (JPLP), National Training Academy",
+        "desc": "Egypt's national youth leadership and executive qualification program."
+      },
+      {
+        "period": "2025",
+        "role": "Graduate - Level One",
+        "org": "Digital Egypt Cubs Initiative (DECI) - MCIT x Udacity",
+        "desc": "Software engineering, cybersecurity, and IoT; graduation project: Secure Smart Home Eco-System."
+      }
+    ]
+  },
+  "skills": {
+    "label": "Toolbox",
+    "titleHtml": "The stack behind <em>the work</em>.",
+    "desc": "I choose tools by the problem, not the trend.",
+    "groups": [
+      {
+        "name": "AI & retrieval",
+        "items": ["RAG", "Hybrid search (BM25 + dense)", "Embeddings (BGE-M3)", "Cross-encoder reranking", "Evaluation & benchmarks", "PyTorch", "VQ-VAE", "Prompt engineering", "Arabic NLP"]
+      },
+      {
+        "name": "Backend & data",
+        "items": ["Python", "FastAPI", "NestJS", "Node.js", "PostgreSQL (RLS)", "Redis", "BullMQ", "Prisma", "SQLite", "Qdrant", "REST APIs", "JWT / HMAC"]
+      },
+      {
+        "name": "Frontend",
+        "items": ["Next.js", "React", "TypeScript", "JavaScript", "HTML5", "CSS3", "RTL layouts", "Responsive design"]
+      },
+      {
+        "name": "Infrastructure & security",
+        "items": ["Docker", "GitHub Actions", "Zero-trust design", "Multi-tenant isolation", "Row-level security", "Linux", "Cloudflare", "Vercel"]
+      },
+      {
+        "name": "Tools",
+        "items": ["Git & GitHub", "VS Code", "Wolfram Language", "MongoDB Atlas", "WordPress", "Excel (advanced)"]
+      },
+      {
+        "name": "Beyond code",
+        "items": ["Technical writing", "Public speaking", "Team leadership", "Diplomacy", "Statistics", "Brand building"]
+      }
+    ]
+  },
+  "languages": [
+    { "name": "Arabic", "level": "Native" },
+    { "name": "English", "level": "B2+ proficient" },
+    { "name": "German", "level": "Beginner (A1)" }
+  ],
+  "events": [
+    { "name": "Future of Digital Countries Summit", "meta": "22-23 Sep 2024 - Cairo", "role": "Guest" },
+    { "name": "Fi Africa 2026", "meta": "2-4 Jun 2026 - Egypt International Exhibition Center", "role": "Visitor" }
+  ],
+  "contact": {
+    "label": "Contact",
+    "titleHtml": "Have an idea? <em>Let's build it.</em>",
+    "desc": "Open to internships, research collaborations, and freelance projects where the problem is real and the standard is evidence.",
+    "email": "omarahameds2010@gmail.com",
+    "location": "Cairo, Egypt",
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/omarahameds2010-lab" },
+      { "label": "LinkedIn", "url": "https://linkedin.com/in/omar-ahmed-7b97613b1" }
+    ]
+  },
+  "footer": {
+    "tagline": "Arabic-first AI, built to show its work.",
+    "colophon": "Set in Syne, Instrument Serif and Cairo. Static HTML, CSS and JS; all content lives in data/site.json.",
+    "rights": "All rights reserved."
+  }
+}
