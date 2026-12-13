@@ -308,13 +308,28 @@
           <div class="archive-list" id="archiveList">
             ${projects.archive.map((project) => {
               const search = `${project.name} ${project.desc} ${project.tags.join(" ")}`.toLowerCase();
+              const tags = `<span class="archive-tags">${project.tags.slice(0, 3).map((tag) => `<span>${esc(tag)}</span>`).join("")}</span>`;
+              if (project.url && project.live) {
+                return `<div class="archive-row has-actions" data-cats="${esc(project.cats.join(" "))}" data-search="${esc(search)}">
+                  <span class="archive-mark" aria-hidden="true">${esc(project.mark)}</span>
+                  <span class="archive-main">
+                    <span class="archive-name">${esc(project.name)}</span>
+                    <span class="archive-desc">${esc(project.desc)}</span>
+                  </span>
+                  ${tags}
+                  <span class="archive-actions">
+                    <a href="${esc(project.live)}" target="_blank" rel="noopener">Live <span aria-hidden="true">&#8599;</span></a>
+                    <a href="${esc(project.url)}" target="_blank" rel="noopener">Code <span aria-hidden="true">&#8599;</span></a>
+                  </span>
+                </div>`;
+              }
               const inner = `
                 <span class="archive-mark" aria-hidden="true">${esc(project.mark)}</span>
                 <span class="archive-main">
                   <span class="archive-name">${esc(project.name)}</span>
                   <span class="archive-desc">${esc(project.desc)}</span>
                 </span>
-                <span class="archive-tags">${project.tags.slice(0, 3).map((tag) => `<span>${esc(tag)}</span>`).join("")}</span>
+                ${tags}
                 <span class="archive-arrow" aria-hidden="true">${project.url ? "&#8599;" : "&#183;"}</span>`;
               return project.url
                 ? `<a class="archive-row" href="${esc(project.url)}" target="_blank" rel="noopener" data-cats="${esc(project.cats.join(" "))}" data-search="${esc(search)}">${inner}</a>`

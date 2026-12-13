@@ -77,7 +77,7 @@ Sources:
 
 ## Certificate image inventory (`Desktop\Certificates`, 19 files)
 
-Omar renamed every screenshot to its certificate title on 13 Dec 2026. Windows OCR (`Windows.Media.Ocr`) was run over all 19 files and each one matches its title. All 19 are converted to WebP in `images/certificates/` and attached to their entries in `data/site.json` (19 of 20 certificates have an image; Coursera "Getting Started with Microsoft Excel" has none).
+Omar renamed every screenshot to its certificate title on 13 Dec 2026 (and added the Excel certificate on 13 Dec). Windows OCR (`Windows.Media.Ocr`) was run over the files and each one matches its title. All 20 are converted to WebP in `images/certificates/` and attached to their entries in `data/site.json`.
 
 | Certificate | WebP |
 | --- | --- |
@@ -100,6 +100,7 @@ Omar renamed every screenshot to its certificate title on 13 Dec 2026. Windows O
 | Wolfram U Level 1 Certificate | `wolfram-level-one.webp` |
 | Youth for Climate Action (UNDP) | `undp-youth-climate.webp` |
 | Essential Labor Market Skills (For9a / FORSA) | `forsa-labor-market.webp` |
+| Getting Started with Microsoft Excel (Coursera) | `coursera-excel.webp` |
 
 To attach a new image: convert it to WebP, put it in `images/certificates/`, and add the path to the certificate's `image` field in `data/site.json`.
 

@@ -225,7 +225,7 @@
         "tags": ["NestJS", "TypeScript", "LLM"],
         "cats": ["ai", "tools"],
         "mark": "CR",
-        "url": null
+        "url": "https://github.com/omarahameds2010-lab/ai-code-review-assistant"
       },
       {
         "name": "Wave Streetwear Platform",
@@ -297,7 +297,8 @@
         "tags": ["Web app", "Location-based"],
         "cats": ["web", "ecommerce"],
         "mark": "DK",
-        "url": "https://github.com/omarahameds2010-lab/DOKAN---LBS"
+        "url": "https://github.com/omarahameds2010-lab/DOKAN---LBS",
+        "live": "https://omarahameds2010-lab.github.io/DOKAN---LBS"
       },
       {
         "name": "DOKAN LBS v2",
@@ -533,7 +534,7 @@
         "cats": ["business"],
         "credential": "48ZU8RWGPWJ9",
         "verify": "https://coursera.org/verify/48ZU8RWGPWJ9",
-        "image": null
+        "image": "images/certificates/coursera-excel.webp"
       }
     ]
   },
