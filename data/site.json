@@ -39,8 +39,8 @@
   "marquee": [
     "ARABIC-FIRST RAG",
     "MULTI-TENANT EDTECH",
-    "812 AUTOMATED TESTS",
-    "RECALL@5 0.8852",
+    "BENCHMARK V1 - 319 QUESTIONS",
+    "RECALL@5 0.9498",
     "CAIRO, EGYPT",
     "PUBLIC REPOSITORIES 32",
     "EVIDENCE OVER VIBES"
@@ -546,7 +546,7 @@
         "period": "2026 - present",
         "role": "Founder & AI Systems Architect",
         "org": "SANAD",
-        "desc": "Building multi-tenant learning infrastructure and an Arabic RAG engine used by teachers and students; 812 automated tests across the platform."
+        "desc": "Building multi-tenant learning infrastructure and an Arabic RAG engine used by teachers and students."
       },
       {
         "period": "Jul 2026 - present",
