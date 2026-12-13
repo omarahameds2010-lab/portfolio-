@@ -138,6 +138,10 @@
     /* hero */
     const heroSection = $("#home");
     if (heroSection) {
+      const heroStats = hero.stats.map((stat) => ({
+        ...stat,
+        value: stat.compute === "certificates" ? String(certificates.items.length) : stat.value,
+      }));
       heroSection.innerHTML = `
         <div class="hero-inner">
           <div class="hero-copy">
@@ -177,7 +181,7 @@
           </div>
         </div>
         <div class="hero-stats" data-reveal>
-          ${hero.stats.map((stat) => `<div class="hero-stat"><b>${esc(stat.value)}</b><span>${esc(stat.label)}</span></div>`).join("")}
+          ${heroStats.map((stat) => `<div class="hero-stat"><b>${esc(stat.value)}</b><span>${esc(stat.label)}</span></div>`).join("")}
         </div>`;
     }
 

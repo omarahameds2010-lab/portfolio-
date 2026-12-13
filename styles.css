@@ -795,7 +795,7 @@ a.archive-row:hover .archive-arrow { color: var(--cyan); transform: translate(2p
 }
 .cert-card:hover { border-color: var(--line-gold); transform: translateY(-2px); }
 .cert-media {
-  aspect-ratio: 4 / 2.9;
+  aspect-ratio: 4 / 3;
   border-bottom: 1px solid var(--line-soft);
   position: relative;
   overflow: hidden;

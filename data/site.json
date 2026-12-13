@@ -29,9 +29,9 @@
     "chips": ["Arabic-first RAG", "Multi-tenant SaaS", "Evaluation-first", "Founder"],
     "stats": [
       { "value": "32", "label": "public repositories" },
-      { "value": "812", "label": "automated tests in SANAD" },
-      { "value": "0.8852", "label": "Recall@5, Arabic golden set" },
-      { "value": "20", "label": "certificates on record" }
+      { "value": "225", "label": "automated tests in SANAD RAG" },
+      { "value": "0.9498", "label": "Recall@5, Benchmark v1 (319 q)" },
+      { "value": "auto", "compute": "certificates", "label": "certificates on record" }
     ],
     "status": "Open to internships, research collaborations and selected freelance work",
     "location": "Cairo, Egypt"
@@ -78,7 +78,7 @@
           "A complete publishing suite: course and lesson builder, teacher analytics, verified student certificates, and full Arabic RTL / English LTR support."
         ],
         "metrics": [
-          { "value": "812", "label": "automated tests (517 API + 295 UI)" },
+          { "value": "HITL", "label": "teacher-approved grading" },
           { "value": "RLS", "label": "row-level tenant isolation" },
           { "value": "Live", "label": "real teachers and students" }
         ],
@@ -94,14 +94,14 @@
         "subtitle": "Sovereign Arabic-first retrieval and evaluation",
         "desc": "An evaluation-first RAG and learning-memory engine built to reduce hallucination in Arabic educational and classical heritage content. Retrieval is Arabic-native: consonant-skeleton root matching, hamza-seat unification, Egyptian colloquial-to-MSA mapping, and hybrid search.",
         "points": [
-          "Hybrid retrieval over 39 verified classical sources (71,000+ indexed vector points) with cross-encoder reranking.",
-          "A persistent learning memory: 649+ verified knowledge entries across 11 disciplines and an isolated 34-rule pedagogical style layer that shapes answers without polluting retrieval evaluation.",
+          "Benchmark v1 (319 questions over 18 sources, 544-chunk isolated index): Recall@5 0.9498 with BAAI/bge-m3, retrieval-only, top-k=5 - the frozen reference run in the repo's docs/benchmark_results.md.",
+          "Hybrid retrieval over 39 verified classical sources in the live library, with cross-encoder reranking available as a configurable arm.",
           "Evidence-first output: extractive citations with source hashes (SHA-256 manifest) and an interactive bilingual evidence explorer."
         ],
         "metrics": [
-          { "value": "0.8852", "label": "Recall@5 on the golden set" },
-          { "value": "39", "label": "verified classical sources" },
-          { "value": "71k+", "label": "indexed vector points" }
+          { "value": "0.9498", "label": "Recall@5 - Benchmark v1" },
+          { "value": "319", "label": "benchmark questions" },
+          { "value": "39", "label": "verified classical sources" }
         ],
         "stack": ["Python", "FastAPI", "Qdrant", "SQLite", "Hybrid search (BM25 + dense)", "Cross-encoder reranking", "Docker", "GitHub Actions"],
         "links": [
@@ -362,7 +362,7 @@
         "cats": ["leadership"],
         "credential": null,
         "verify": null,
-        "image": null
+        "image": "images/certificates/mun-uncsw.webp"
       },
       {
         "title": "Social Media Certified",
@@ -389,7 +389,7 @@
         "cats": ["ai"],
         "credential": "11090220",
         "verify": null,
-        "image": null
+        "image": "images/certificates/simplilearn-intro-ai.webp"
       },
       {
         "title": "Cash Flow",
@@ -398,7 +398,7 @@
         "cats": ["business"],
         "credential": "b32ce1b9-24db-4da0-94ad-b7962508283e",
         "verify": null,
-        "image": null
+        "image": "images/certificates/hp-life-cash-flow.webp"
       },
       {
         "title": "Business Analysis & Process Management",
@@ -416,7 +416,7 @@
         "cats": ["engineering"],
         "credential": null,
         "verify": null,
-        "image": null
+        "image": "images/certificates/wolfram-level-one.webp"
       },
       {
         "title": "An Elementary Introduction to the Wolfram Language",
@@ -425,7 +425,7 @@
         "cats": ["engineering"],
         "credential": null,
         "verify": null,
-        "image": null
+        "image": "images/certificates/wolfram-intro.webp"
       },
       {
         "title": "Essential Labor Market Skills",
@@ -434,7 +434,7 @@
         "cats": ["education", "business"],
         "credential": "818811",
         "verify": null,
-        "image": null
+        "image": "images/certificates/forsa-labor-market.webp"
       },
       {
         "title": "Deep Learning with PyTorch",
@@ -443,7 +443,7 @@
         "cats": ["ai"],
         "credential": "FA-2026-DLPB-493JJO",
         "verify": null,
-        "image": null
+        "image": "images/certificates/freeacademy-pytorch.webp"
       },
       {
         "title": "SQL Architecture in the AI Era",
@@ -452,7 +452,7 @@
         "cats": ["ai", "engineering"],
         "credential": "FA-2026-SAAE-Y5OX0W",
         "verify": null,
-        "image": null
+        "image": "images/certificates/freeacademy-sql-architecture.webp"
       },
       {
         "title": "Mathematics for AI",
@@ -461,7 +461,7 @@
         "cats": ["ai"],
         "credential": "FA-2026-MFA-TKCZLR",
         "verify": null,
-        "image": null
+        "image": "images/certificates/freeacademy-mathematics-ai.webp"
       },
       {
         "title": "Idea Workshop - TED-Ed Educator Talks",
@@ -470,7 +470,7 @@
         "cats": ["education", "leadership"],
         "credential": null,
         "verify": null,
-        "image": null
+        "image": "images/certificates/ted-ed-idea-workshop.webp"
       },
       {
         "title": "Electronic Contracts & Liability for System Errors",
@@ -479,7 +479,7 @@
         "cats": ["security", "business"],
         "credential": "HAMG-2026-01719",
         "verify": null,
-        "image": null
+        "image": "images/certificates/hamg-electronic-contracts.webp"
       },
       {
         "title": "Youth for Climate Action",
@@ -488,7 +488,7 @@
         "cats": ["leadership", "education"],
         "credential": null,
         "verify": null,
-        "image": null
+        "image": "images/certificates/undp-youth-climate.webp"
       },
       {
         "title": "TOFAS International Test - JavaScript Level 1",
@@ -497,7 +497,7 @@
         "cats": ["engineering"],
         "credential": "0019dc6452170eb02b735f19aff4524cd",
         "verify": null,
-        "image": null
+        "image": "images/certificates/tofas-javascript.webp"
       },
       {
         "title": "Digital Egypt Cubs Initiative - Level One",
@@ -506,7 +506,7 @@
         "cats": ["engineering", "education"],
         "credential": "RP7C69Q5",
         "verify": "https://confirm.udacity.com/RP7C69Q5",
-        "image": null
+        "image": "images/certificates/deci-level-one.webp"
       },
       {
         "title": "One Million Prompters Initiative",
@@ -515,7 +515,7 @@
         "cats": ["ai"],
         "credential": null,
         "verify": null,
-        "image": null
+        "image": "images/certificates/one-million-prompters.webp"
       },
       {
         "title": "Build a Free Website with WordPress",
@@ -524,7 +524,7 @@
         "cats": ["engineering", "education"],
         "credential": "9PD129TWX9NH",
         "verify": "https://coursera.org/verify/9PD129TWX9NH",
-        "image": null
+        "image": "images/certificates/coursera-wordpress.webp"
       },
       {
         "title": "Getting Started with Microsoft Excel",
