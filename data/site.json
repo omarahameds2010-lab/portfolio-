@@ -96,7 +96,7 @@
         "desc": "An evaluation-first RAG and learning-memory engine built to reduce hallucination in Arabic educational and classical heritage content. Retrieval is Arabic-native: consonant-skeleton root matching, hamza-seat unification, Egyptian colloquial-to-MSA mapping, and hybrid search.",
         "points": [
           "Benchmark v1 (319 questions over 18 sources, 544-chunk isolated index): Recall@5 0.9498 with BAAI/bge-m3, retrieval-only, top-k=5 - the frozen reference run in the repo's docs/benchmark_results.md.",
-          "Hybrid retrieval over 39 verified classical sources in the live library, with cross-encoder reranking available as a configurable arm.",
+          "Hybrid retrieval over 39 verified classical sources in the live library; cross-encoder reranking was evaluated and rejected after it lowered Recall@5 and MRR.",
           "Evidence-first output: extractive citations with source hashes (SHA-256 manifest) and an interactive bilingual evidence explorer."
         ],
         "metrics": [
@@ -104,7 +104,7 @@
           { "value": "319", "label": "benchmark questions" },
           { "value": "39", "label": "verified classical sources" }
         ],
-        "stack": ["Python", "FastAPI", "Qdrant", "SQLite", "Hybrid search (BM25 + dense)", "Cross-encoder reranking", "Docker", "GitHub Actions"],
+        "stack": ["Python", "FastAPI", "Qdrant", "SQLite", "Hybrid search (BM25 + dense)", "Cross-encoder reranking (evaluated)", "Docker", "GitHub Actions"],
         "links": [
           { "label": "sanad-rag on GitHub", "url": "https://github.com/omarahameds2010-lab/sanad-rag" }
         ]
@@ -582,7 +582,7 @@
     "groups": [
       {
         "name": "AI & retrieval",
-        "items": ["RAG", "Hybrid search (BM25 + dense)", "Embeddings (BGE-M3)", "Cross-encoder reranking", "Evaluation & benchmarks", "PyTorch", "VQ-VAE", "Prompt engineering", "Arabic NLP"]
+        "items": ["RAG", "Hybrid search (BM25 + dense)", "Embeddings (BGE-M3)", "Reranker evaluation", "Evaluation & benchmarks", "PyTorch", "VQ-VAE", "Prompt engineering", "Arabic NLP"]
       },
       {
         "name": "Backend & data",

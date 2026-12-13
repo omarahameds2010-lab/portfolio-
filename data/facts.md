@@ -24,7 +24,7 @@ If a value has no source, it is not on the site.
    + **362 web tests** (Vitest, 28 files passed, 2.55 s) = **937 automated tests**.
    The LMS case study (`docs/CASE-STUDY-EN.md`) says 909 (575 API + 334 web) - that web
    figure is from an older run, so the site and CV use the freshly measured 937.
-   The earlier **812** figure (517 API + 295 UI) could not be reproduced and stays removed.
+   The earlier **812** figure (517 API + 295 UI) could not be reproduced and is superseded by the measured 937 above.
 3. **Certificate count is computed** in `app.js` from `certificates.items.length`
    (`"compute": "certificates"` in `data/site.json`), so the hero number always matches the list.
 
@@ -67,6 +67,8 @@ Sources:
 | AI essay evaluation is human-in-the-loop (teacher approves grade) | P3 |
 | Server-managed timers, progression locking, JWT + HMAC, PostgreSQL RLS | P3 |
 | FORCE RLS with a non-superuser app role; Argon2id hashing; rotating refresh tokens with reuse detection; HMAC-chained audit log; double-entry payment ledger (Paymob, Fawry) | LP (`docs/CASE-STUDY-EN.md`) |
+| Cross-encoder reranking evaluated and rejected | SR: on Benchmark v1 the reranker arm lowered Recall@5 (0.9498 -> 0.9075), MRR@5 (0.7799 -> 0.7328) and P@5 (0.1931 -> 0.1843); `docs/benchmark_results.md` arm A and `docs/PAPER_DRAFT.md`. Only the rejection is stated on the site and CV - no numbers. |
+| DECI capstone team lead | O13 (Omar, 13 Dec 2026). No ranking or team-count claim is made. |
 | 16 years old, Cairo | Corrected by Omar on 13 Dec 2026 (the older profile documents P1, P2, P5 said 18 - they are outdated) |
 | MUN delegate, UNCSW, SBOA Magnus MUN 2026 (UN Women, GYDI), Nov-Dec 2026 | P4, P3, P1 |
 | JPLP third cohort, National Training Academy | P1 |
@@ -83,7 +85,7 @@ Sources:
 3. **Latency.** SR: p50 0.0238 s for Benchmark v1 (isolated 544-chunk index); live-collection figures are ~0.23 s. Never shown on the site.
 4. **LinkedIn followers.** P1: 3,150+. P2: 3,200+. Not shown.
 5. **Coursera Business Analysis credential ID.** OLD: `87EMP8I564TY`. P4: `87EMP81564TY`. Site uses `87EMP81564TY` (the verify link returns 200).
-6. **Removed untraceable claims from OLD:** "Final 5 national competition", "1st paid client delivered", "30+ repositories", "7 certificates", "812 tests".
+6. **Removed untraceable claims from OLD:** "Final 5 national competition", "1st paid client delivered", "30+ repositories", "7 certificates", and the old unverified LMS test count.
 
 ## Certificate image inventory (`Desktop\Certificates`, 19 files)
 
