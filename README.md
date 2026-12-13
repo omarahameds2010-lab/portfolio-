@@ -14,6 +14,7 @@ No build step, no dependencies:
 - `data/site.json` - all content: profile, hero, SANAD case study, projects, certificates, experience, skills, contact
 - `data/facts.md` - every number on the site and where it comes from
 - `docs/ROADMAP.md` - next iterations
+- `sitemap.xml` + `robots.txt` - SEO files served by GitHub Pages
 
 ## Update content
 
@@ -26,7 +27,22 @@ Edit `data/site.json` only. Examples:
 Check afterward:
 
 ```powershell
-node -e "JSON.parse(require('fs').readFileSync('data/site.json','utf8')); console.log('ok')"
+node scripts/check-site.js
+```
+
+## Checks (CI)
+
+`.github/workflows/ci.yml` runs on every push and pull request:
+
+- `node scripts/check-site.js` - validates `data/site.json`, that every nav id has a matching section, that every local image/PDF reference exists, and that `sitemap.xml` + `robots.txt` are present.
+- `node --check app.js` - JavaScript syntax.
+- `node scripts/check-links.js` - checks every external link (hosts that block automated checkers, such as LinkedIn, are warnings rather than failures).
+
+Run them locally before pushing:
+
+```powershell
+node scripts/check-site.js
+node scripts/check-links.js
 ```
 
 ## Run locally

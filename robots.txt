@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://omarahameds2010-lab.github.io/portfolio-/sitemap.xml
