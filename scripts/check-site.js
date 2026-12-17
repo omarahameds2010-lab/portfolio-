@@ -54,7 +54,7 @@ else {
   }
 }
 
-const expectedSnapshot = crypto.createHash("sha256").update(read("data/site.json")).update(read("app.js")).digest("hex").slice(0, 16);
+const expectedSnapshot = crypto.createHash("sha256").update(read("data/site.json").replace(/\r\n/g, "\n")).update(read("app.js").replace(/\r\n/g, "\n")).digest("hex").slice(0, 16);
 const snapshot = html.match(/<meta name="content-snapshot" content="([^"]*)"/);
 if (!snapshot) errors.push("index.html has no content-snapshot meta - run node scripts/prerender.js");
 else if (snapshot[1] !== expectedSnapshot) {
