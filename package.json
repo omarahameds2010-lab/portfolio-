@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "Static portfolio: content in data/site.json, rendered by app.js",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "prerender": "node scripts/prerender.js",
     "check": "node scripts/check-site.js && node scripts/check-links.js"
