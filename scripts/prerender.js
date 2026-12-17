@@ -64,10 +64,11 @@ function inject(html, id, content) {
   html = html.replace(/(<meta name="content-snapshot" content=")[^"]*(")/, `$1${hash}$2`);
 
   const current = fs.readFileSync(indexFile, "utf8");
+  const normalize = (value) => value.replace(/\r\n/g, "\n");
   const checkOnly = process.argv.includes("--check");
 
   if (checkOnly) {
-    if (current !== html) {
+    if (normalize(current) !== normalize(html)) {
       console.error("index.html snapshot is stale - run: node scripts/prerender.js");
       process.exit(1);
     }
@@ -75,7 +76,7 @@ function inject(html, id, content) {
     return;
   }
 
-  if (current === html) {
+  if (normalize(current) === normalize(html)) {
     console.log("index.html snapshot is already up to date.");
   } else {
     fs.writeFileSync(indexFile, html);
