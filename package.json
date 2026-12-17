@@ -1,0 +1,13 @@
+{
+  "name": "omar-ahmed-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static portfolio: content in data/site.json, rendered by app.js",
+  "scripts": {
+    "prerender": "node scripts/prerender.js",
+    "check": "node scripts/check-site.js && node scripts/check-links.js"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  }
+}
