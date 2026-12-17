@@ -80,7 +80,7 @@ Sources:
 
 ## Still open - Omar decides
 
-1. **Certificate count.** P1 says 21 verified certificates; the data list has 20 (P4 lists 18, OLD adds 2). The site shows the computed list count. **20 is the provable number** - every entry has a screenshot in `Desktop\Certificates`; 21 is only claimed in P1. Send the 21st file and it is added automatically.
+1. **Certificate count.** P1 says 21 verified certificates; the data list now has 21 as well - the 21st, DECI Level Two (Batch 4, Sep 2026, MCIT x iSchool), was added on 17 Dec 2026 with its screenshot. P4 (LinkedIn) lists 18, which is just an older export. The site shows the computed list count.
 2. **Knowledge base size.** P1: 15,898 memory items. P3: 39 sources / 71,000+ vector points / 649+ memory entries. SR now holds 71,124 live points. Not shown on the site.
 3. **Latency.** SR: p50 0.0238 s for Benchmark v1 (isolated 544-chunk index); live-collection figures are ~0.23 s. Never shown on the site.
 4. **LinkedIn followers.** P1: 3,150+. P2: 3,200+. Not shown.
@@ -89,9 +89,9 @@ Sources:
 7. **"Final 5" in a national competition:** Omar mentioned it may be provable. It is not on the site or CV until a link or certificate is provided.
 8. **Academics:** expected grades and any IELTS/SAT date are not known yet - Omar decides what to publish.
 
-## Certificate image inventory (`Desktop\Certificates`, 19 files)
+## Certificate image inventory (21 files)
 
-Omar renamed every screenshot to its certificate title on 13 Dec 2026 (and added the Excel certificate on 13 Dec). Windows OCR (`Windows.Media.Ocr`) was run over the files and each one matches its title. All 20 are converted to WebP in `images/certificates/` and attached to their entries in `data/site.json`.
+Every screenshot has been converted to WebP in `images/certificates/` and attached to its entry in `data/site.json`.
 
 | Certificate | WebP |
 | --- | --- |
@@ -103,6 +103,7 @@ Omar renamed every screenshot to its certificate title on 13 Dec 2026 (and added
 | Cash Flow (HP LIFE) | `hp-life-cash-flow.webp` |
 | Deep Learning with PyTorch (FreeAcademy.ai) | `freeacademy-pytorch.webp` |
 | Digital Egypt Cubs Initiative - Level One | `deci-level-one.webp` |
+| Digital Egypt Cubs Initiative - Level Two | `deci-level-two.webp` |
 | Electronic Contracts & Liability for System Errors (HAMG) | `hamg-electronic-contracts.webp` |
 | Idea Workshop - TED-Ed Educator Talks | `ted-ed-idea-workshop.webp` |
 | Introduction to Artificial Intelligence (Simplilearn) | `simplilearn-intro-ai.webp` |
