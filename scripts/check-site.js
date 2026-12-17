@@ -1,6 +1,7 @@
 /* Validates data/site.json, nav targets, local asset references, and the SEO files. */
 const fs = require("fs");
 const path = require("path");
+const crypto = require("crypto");
 
 const root = path.resolve(__dirname, "..");
 const errors = [];
@@ -51,6 +52,13 @@ else {
   } catch (error) {
     errors.push(`index.html JSON-LD is not valid JSON: ${error.message}`);
   }
+}
+
+const expectedSnapshot = crypto.createHash("sha256").update(read("data/site.json")).update(read("app.js")).digest("hex").slice(0, 16);
+const snapshot = html.match(/<meta name="content-snapshot" content="([^"]*)"/);
+if (!snapshot) errors.push("index.html has no content-snapshot meta - run node scripts/prerender.js");
+else if (snapshot[1] !== expectedSnapshot) {
+  errors.push(`index.html pre-rendered snapshot is stale (${snapshot[1] || "empty"} != ${expectedSnapshot}) - run node scripts/prerender.js`);
 }
 
 const certificateCount = data.certificates?.items?.length || 0;

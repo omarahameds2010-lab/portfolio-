@@ -6,7 +6,7 @@ Live: https://omarahameds2010-lab.github.io/portfolio-/
 
 ## Stack
 
-No build step, no dependencies:
+No build step and no runtime dependencies (jsdom is only a dev tool for the pre-render):
 
 - `index.html` - semantic shell
 - `styles.css` - design system (black / gold / cyan, Syne + Instrument Serif + Cairo)
@@ -32,11 +32,25 @@ Check afterward:
 node scripts/check-site.js
 ```
 
+## Pre-render
+
+`index.html` ships a static snapshot of the rendered content, so crawlers that do not run JavaScript (link previews, AI crawlers, simple fetchers) still see the real text. The snapshot lives between `<!--snapshot:id-->` markers and is regenerated from `data/site.json` + `app.js`:
+
+```powershell
+npm ci
+node scripts/prerender.js
+```
+
+- `node scripts/prerender.js --check` exits 1 if the snapshot is stale.
+- `scripts/check-site.js` verifies the snapshot hash (`content-snapshot` meta) against `site.json` + `app.js`.
+- CI pre-renders on every push and commits the refreshed `index.html` to `main` automatically, so editing `data/site.json` stays the only manual step.
+
 ## Checks (CI)
 
 `.github/workflows/ci.yml` runs on every push and pull request:
 
-- `node scripts/check-site.js` - validates `data/site.json`, that every nav id has a matching section, that every local image/PDF reference exists, and that `sitemap.xml` + `robots.txt` are present.
+- `npm ci` + `node scripts/prerender.js` - refresh the static snapshot.
+- `node scripts/check-site.js` - validates `data/site.json`, that every nav id has a matching section, that every local image/PDF reference exists, that the SEO files are present, that the JSON-LD parses, and that the snapshot is fresh.
 - `node --check app.js` - JavaScript syntax.
 - `node scripts/check-links.js` - checks every external link (hosts that block automated checkers, such as LinkedIn, are warnings rather than failures).
 
