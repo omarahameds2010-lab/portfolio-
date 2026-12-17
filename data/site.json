@@ -549,6 +549,15 @@
         "image": "images/certificates/deci-level-one.webp"
       },
       {
+        "title": "Digital Egypt Cubs Initiative - Level Two",
+        "issuer": "MCIT Egypt x iSchool",
+        "date": "Sep 2026",
+        "cats": ["engineering", "education"],
+        "credential": null,
+        "verify": null,
+        "image": "images/certificates/deci-level-two.webp"
+      },
+      {
         "title": "One Million Prompters Initiative",
         "issuer": "Dubai Future Foundation",
         "date": "Mar 2026",
