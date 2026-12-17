@@ -15,6 +15,8 @@
   <meta property="og:image:alt" content="Omar Ahmed - Arabic-first AI, built to show its work" />
   <meta property="og:url" content="https://omarahameds2010-lab.github.io/portfolio-/" />
   <link rel="canonical" href="https://omarahameds2010-lab.github.io/portfolio-/" />
+  <link rel="alternate" type="text/markdown" title="LLM summary" href="llms.txt" />
+  <link rel="alternate" type="text/plain" title="Full technical profile" href="llms-full.txt" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Omar Ahmed - Arabic-first AI, built to show its work" />
   <meta name="twitter:description" content="Founder of SANAD. Multi-tenant EdTech infrastructure, Arabic retrieval, and measured AI - built in Cairo." />
@@ -28,17 +30,113 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Omar Ahmed Samir Mohamed",
-      "alternateName": "Omar Ahmed",
-      "jobTitle": "AI Systems Architect & Founder of SANAD",
-      "description": "AI systems architect and founder of SANAD, an Arabic-first EdTech and RAG platform, based in Cairo, Egypt.",
-      "email": "mailto:omarahameds2010@gmail.com",
-      "address": { "@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG" },
-      "url": "https://omarahameds2010-lab.github.io/portfolio-/",
-      "sameAs": [
-        "https://github.com/omarahameds2010-lab",
-        "https://www.linkedin.com/in/omar-ase"
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://omarahameds2010-lab.github.io/portfolio-/#person",
+          "name": "Omar Ahmed",
+          "alternateName": "Omar Ahmed Samir Mohamed",
+          "jobTitle": "AI Systems Architect & Founder of SANAD",
+          "description": "16-year-old AI systems architect in Cairo building Arabic-first EdTech and retrieval systems.",
+          "url": "https://omarahameds2010-lab.github.io/portfolio-/",
+          "image": "https://omarahameds2010-lab.github.io/portfolio-/images/og-cover.png",
+          "email": "mailto:omarahameds2010@gmail.com",
+          "address": { "@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG" },
+          "sameAs": [
+            "https://github.com/omarahameds2010-lab",
+            "https://www.linkedin.com/in/omar-ase"
+          ],
+          "knowsAbout": [
+            "Arabic NLP",
+            "Retrieval-augmented generation",
+            "Hybrid retrieval (BM25 + dense)",
+            "Embeddings",
+            "Evaluation and benchmarking",
+            "PostgreSQL row-level security",
+            "Multi-tenant SaaS",
+            "PyTorch",
+            "VQ-VAE"
+          ],
+          "hasCredential": [
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "Digital Egypt Cubs Initiative (DECI) - Level Two",
+              "credentialCategory": "certificate",
+              "recognizedBy": { "@type": "Organization", "name": "Egypt Ministry of Communications and Information Technology" }
+            },
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "Digital Egypt Cubs Initiative (DECI) - Level One",
+              "credentialCategory": "certificate",
+              "recognizedBy": { "@type": "Organization", "name": "MCIT Egypt x Udacity" }
+            },
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "Wolfram Language Level 1 Certificate",
+              "credentialCategory": "certificate",
+              "recognizedBy": { "@type": "Organization", "name": "Wolfram U" }
+            },
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "Social Media Certified",
+              "credentialCategory": "certificate",
+              "recognizedBy": { "@type": "Organization", "name": "HubSpot Academy" }
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://omarahameds2010-lab.github.io/portfolio-/#website",
+          "url": "https://omarahameds2010-lab.github.io/portfolio-/",
+          "name": "Omar Ahmed - portfolio",
+          "inLanguage": "en",
+          "author": { "@id": "https://omarahameds2010-lab.github.io/portfolio-/#person" }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://omarahameds2010-lab.github.io/portfolio-/#profile",
+          "url": "https://omarahameds2010-lab.github.io/portfolio-/",
+          "isPartOf": { "@id": "https://omarahameds2010-lab.github.io/portfolio-/#website" },
+          "about": { "@id": "https://omarahameds2010-lab.github.io/portfolio-/#person" }
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": "https://omarahameds2010-lab.github.io/portfolio-/#sanad-rag",
+          "name": "SANAD Arabic RAG",
+          "description": "Evaluation-first Arabic retrieval engine with hybrid BM25 + dense search and published benchmark results.",
+          "codeRepository": "https://github.com/omarahameds2010-lab/sanad-rag",
+          "programmingLanguage": "Python",
+          "author": { "@id": "https://omarahameds2010-lab.github.io/portfolio-/#person" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://omarahameds2010-lab.github.io/portfolio-/#sanad-lms",
+          "name": "SANAD LMS",
+          "description": "Multi-tenant Arabic learning platform for Egyptian teachers, with database-enforced tenant isolation.",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web",
+          "sameAs": ["https://github.com/omarahameds2010-lab"],
+          "author": { "@id": "https://omarahameds2010-lab.github.io/portfolio-/#person" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://omarahameds2010-lab.github.io/portfolio-/#meridian",
+          "name": "MERIDIAN",
+          "description": "Bilingual EN/AR real-time market terminal with charts, technical indicators and a scoped assistant.",
+          "url": "https://omarahameds2010-lab.github.io/MERIDIAN/",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Web",
+          "author": { "@id": "https://omarahameds2010-lab.github.io/portfolio-/#person" }
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": "https://omarahameds2010-lab.github.io/portfolio-/#semantic-communication",
+          "name": "Semantic Communication AI",
+          "description": "PyTorch VQ-VAE that compresses IoT signals into a 9-bit codebook index with 99.95% compression and 34.16 dB average SNR.",
+          "codeRepository": "https://github.com/omarahameds2010-lab/Ultra-Efficient-Semantic-Communication",
+          "programmingLanguage": "Python",
+          "author": { "@id": "https://omarahameds2010-lab.github.io/portfolio-/#person" }
+        }
       ]
     }
   </script>

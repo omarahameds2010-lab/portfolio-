@@ -36,8 +36,21 @@ for (const ref of localRefs) {
   if (!fs.existsSync(path.join(root, ref))) errors.push(`missing local file referenced by site.json: ${ref}`);
 }
 
-for (const file of ["sitemap.xml", "robots.txt"]) {
+for (const file of ["sitemap.xml", "robots.txt", "llms.txt", "llms-full.txt"]) {
   if (!fs.existsSync(path.join(root, file))) errors.push(`${file} is missing from the site root`);
+}
+if (fs.existsSync(path.join(root, "robots.txt")) && !read("robots.txt").includes("Sitemap: https://omarahameds2010-lab.github.io/portfolio-/sitemap.xml")) {
+  errors.push("robots.txt does not point at the sitemap");
+}
+
+const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+if (!jsonLd) errors.push("index.html has no JSON-LD block");
+else {
+  try {
+    JSON.parse(jsonLd[1]);
+  } catch (error) {
+    errors.push(`index.html JSON-LD is not valid JSON: ${error.message}`);
+  }
 }
 
 const certificateCount = data.certificates?.items?.length || 0;
