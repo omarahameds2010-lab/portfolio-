@@ -12,6 +12,7 @@
     { "id": "work", "label": "Work" },
     { "id": "case-study", "label": "Case study" },
     { "id": "projects", "label": "Projects" },
+    { "id": "notes", "label": "Notes" },
     { "id": "certificates", "label": "Certificates" },
     { "id": "about", "label": "About" },
     { "id": "contact", "label": "Contact" }
@@ -378,6 +379,57 @@
         "cats": ["education", "tools"],
         "mark": "CW",
         "url": "https://github.com/omarahameds2010-lab/Codewars-live"
+      }
+    ]
+  },
+  "notes": {
+    "label": "Notes",
+    "titleHtml": "Things I had to <em>measure</em> first.",
+    "desc": "Short engineering notes from the work: what broke, what I changed, what I kept.",
+    "items": [
+      {
+        "title": "Why I rejected the reranker",
+        "tag": "Retrieval evaluation",
+        "summary": "A cross-encoder looked like a free upgrade. On my own frozen set it lowered every metric, so it did not ship.",
+        "body": [
+          "The pitch is simple: retrieve ten candidates with hybrid search, let a cross-encoder re-score them, keep the best five. It is one of the most common upgrades in RAG systems, and it is easy to assume it can only help.",
+          "On SANAD Benchmark v1 - 319 questions over a frozen 544-chunk index - I ran the same retrieval arm with and without a BAAI/bge-reranker-base cross-encoder. It hurt. Recall@5, MRR@5 and Precision@5 all fell. The reranker was demoting chunks that the hybrid ranking had already placed correctly.",
+          "Two likely reasons: the reranker is trained for general relevance, not for Arabic educational questions with one relevant chunk per question; and the hybrid ranking already carries the lexical signal that matters on this corpus.",
+          "So the decision was to reject it, document the negative result, and keep it as an evaluated option rather than a default. A negative result on a measured set is worth more than a positive assumption - which is why the site says \"evaluated and rejected\" instead of listing a reranker as part of the stack."
+        ]
+      },
+      {
+        "title": "The tenant filter you forget is the one that leaks",
+        "tag": "Multi-tenancy",
+        "summary": "Application code will eventually forget a tenant filter. The database should not care.",
+        "body": [
+          "Multi-tenant SaaS usually starts with WHERE tenant_id = ? in every service. It works until one query misses it: a new endpoint, a background job, a raw read that seemed harmless.",
+          "In SANAD LMS the isolation is enforced by PostgreSQL instead. Every row carries tenant_id, Row-Level Security is forced, and the runtime connects as a non-superuser role that cannot bypass RLS. Even a query with no tenant filter cannot return another tenant's rows.",
+          "The subtle part is connection pooling. set_config('app.tenant_id', ..., true) is transaction-local, so a Prisma extension wraps each operation in a short transaction that sets the tenant first. Since December, a query on tenant data without a tenant context is refused outright instead of silently running unscoped.",
+          "The lesson: put invariants where they cannot be forgotten - in the database - and treat code-level checks as a second layer, not the first."
+        ]
+      },
+      {
+        "title": "Arabic is not English with Arabic letters",
+        "tag": "Arabic retrieval",
+        "summary": "Normalization choices that look harmless in English quietly destroy Arabic retrieval.",
+        "body": [
+          "Arabic text arrives with inconsistent orthography: hamza seats, taa marbuta versus haa, alef maqsura versus yaa, diacritics, tatweel. The first instinct is to strip everything down to a clean form.",
+          "Over-normalizing is the trap. Collapsing hamza variants merges words that are genuinely different, and stripping diacritics can erase distinctions that matter for classical text. The engine normalizes conservatively - unifying hamza seats and matching on the consonant skeleton for roots - instead of flattening the alphabet.",
+          "Then there is the register gap: a student asks in Egyptian colloquial while the source is classical MSA. Mapping colloquial to MSA at query time helped more than any embedding tweak.",
+          "None of it means anything without an Arabic golden set. An English benchmark cannot tell you that your tokenizer just made two different words identical. Measure on your own questions, with your own labels."
+        ]
+      },
+      {
+        "title": "Two certificates from one race",
+        "tag": "Data integrity",
+        "summary": "The first live run issued two certificates for one completion. The fix was not a retry - it was a unique index.",
+        "body": [
+          "The completion flow checks whether every exam is passed and every assignment is graded, then issues a certificate. Two requests arrived almost together, both saw \"not issued yet\", and both inserted.",
+          "Retry logic cannot fix a check-then-insert race. The fix lives in PostgreSQL: a partial unique index that allows at most one active AUTO certificate per student and course. The second insert now fails at the database, and the application treats it as \"already issued\".",
+          "The general lesson: if an invariant must hold under concurrency, write it where concurrency is serialized - the database - not in an if statement.",
+          "The same pattern keeps appearing: idempotency keys and compare-and-set guards in payments, and an atomic guarded update in refresh-token rotation so two concurrent refreshes cannot both succeed."
+        ]
       }
     ]
   },

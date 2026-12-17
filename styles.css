@@ -713,6 +713,42 @@ h1, h2, h3, h4, p { margin: 0; }
 .case-limits li::before { content: "\2013"; position: absolute; left: 0; color: var(--gold); }
 .case-side { display: flex; flex-direction: column; gap: 22px; }
 
+/* ---------------- notes ---------------- */
+.notes-list { border-top: 1px solid var(--line); }
+.note { border-bottom: 1px solid var(--line-soft); }
+.note summary {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto 18px;
+  gap: 16px;
+  align-items: baseline;
+  padding: 18px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.note summary::-webkit-details-marker { display: none; }
+.note summary:hover .note-title { color: var(--gold); }
+.note-index { font-family: var(--serif); font-style: italic; font-size: 13px; color: var(--cyan); }
+.note-main { display: grid; gap: 5px; }
+.note-title { font-size: clamp(17px, 1.8vw, 22px); font-weight: 600; letter-spacing: -0.01em; transition: color 0.25s; }
+.note-summary { color: var(--muted); font-size: 13px; max-width: 70ch; }
+.note-tag {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--line-soft);
+  padding: 4px 7px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.note-arrow { position: relative; width: 12px; height: 12px; justify-self: end; align-self: center; }
+.note-arrow::before, .note-arrow::after { content: ""; position: absolute; background: var(--gold); transition: transform 0.3s var(--ease); }
+.note-arrow::before { left: 0; top: 5px; width: 12px; height: 1px; }
+.note-arrow::after { left: 5px; top: 0; width: 1px; height: 12px; }
+.note[open] .note-arrow::after { transform: scaleY(0); }
+.note-body { padding: 4px 0 26px 56px; display: grid; gap: 14px; max-width: 78ch; }
+.note-body p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+
 /* ---------------- research (flag-gated) ---------------- */
 .research-list { display: grid; gap: 14px; }
 .research-item {
@@ -1124,6 +1160,9 @@ a.archive-row:hover .archive-arrow { color: var(--cyan); transform: translate(2p
   .case-pillars { grid-template-columns: minmax(0, 1fr); }
   .case-pillar { padding-right: 0; }
   .case-pillar + .case-pillar { border-left: 0; border-top: 1px solid var(--line-soft); padding-left: 0; }
+  .note summary { grid-template-columns: 28px minmax(0, 1fr) 14px; }
+  .note-tag { display: none; }
+  .note-body { padding-left: 0; }
 }
 
 @media (max-width: 560px) {
