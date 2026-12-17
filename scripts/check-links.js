@@ -30,17 +30,21 @@ const TIMEOUT_MS = 20000;
 const UA = "Mozilla/5.0 (compatible; OmarPortfolioLinkCheck/1.0; +https://omarahameds2010-lab.github.io/portfolio-/)";
 
 async function check(url) {
-  for (let attempt = 1; attempt <= 2; attempt += 1) {
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
       const options = { redirect: "follow", headers: { "user-agent": UA }, signal: AbortSignal.timeout(TIMEOUT_MS) };
       let response = await fetch(url, { ...options, method: "HEAD" });
       if (response.status === 405 || response.status === 501) {
         response = await fetch(url, { ...options, method: "GET" });
       }
+      if (response.status >= 500 && attempt < 3) {
+        await new Promise((resolve) => setTimeout(resolve, attempt * 3000));
+        continue;
+      }
       return { url, status: response.status };
     } catch (error) {
-      if (attempt === 2) return { url, status: 0, error: error.message };
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      if (attempt === 3) return { url, status: 0, error: error.message };
+      await new Promise((resolve) => setTimeout(resolve, attempt * 3000));
     }
   }
 }
