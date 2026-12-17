@@ -57,14 +57,14 @@ function inject(html, id, content) {
 
 (async () => {
   const sections = await renderSections();
-  const hash = crypto.createHash("sha256").update(dataSource).update(appSource).digest("hex").slice(0, 16);
+  const normalize = (value) => value.replace(/\r\n/g, "\n");
+  const hash = crypto.createHash("sha256").update(normalize(dataSource)).update(normalize(appSource)).digest("hex").slice(0, 16);
 
   let html = fs.readFileSync(indexFile, "utf8");
   for (const [id, content] of Object.entries(sections)) html = inject(html, id, content);
   html = html.replace(/(<meta name="content-snapshot" content=")[^"]*(")/, `$1${hash}$2`);
 
   const current = fs.readFileSync(indexFile, "utf8");
-  const normalize = (value) => value.replace(/\r\n/g, "\n");
   const checkOnly = process.argv.includes("--check");
 
   if (checkOnly) {
