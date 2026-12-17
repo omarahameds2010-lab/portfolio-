@@ -1,0 +1,28 @@
+# Omar Ahmed
+
+> 16-year-old AI systems architect in Cairo, Egypt, and founder of SANAD: a multi-tenant Arabic learning platform (SANAD LMS) and an evidence-first Arabic RAG engine (SANAD RAG).
+
+Omar builds Arabic-first AI systems where trust has to be measurable: PostgreSQL row-level security for tenant isolation, retrieval evaluated on a frozen Arabic benchmark, and server-authoritative learning flows used by real teachers and students. He writes and documents negative results, not only wins.
+
+## Projects
+
+- [SANAD LMS](https://github.com/omarahameds2010-lab): multi-tenant EdTech platform for Egyptian teachers. Next.js, NestJS, PostgreSQL with FORCE RLS, Redis/BullMQ, Paymob/Fawry.
+- [SANAD Arabic RAG](https://github.com/omarahameds2010-lab/sanad-rag): evaluation-first Arabic retrieval engine. Hybrid BM25 + dense retrieval, BGE-M3 embeddings, cross-encoder reranking evaluated and rejected. Recall@5 0.9498 on SANAD Benchmark v1 (319 questions, 544-chunk isolated index).
+- [MERIDIAN](https://omarahameds2010-lab.github.io/MERIDIAN/): bilingual EN/AR market terminal. Team lead and main developer.
+- [Semantic Communication AI](https://github.com/omarahameds2010-lab/Ultra-Efficient-Semantic-Communication): VQ-VAE over IoT signals - 9-bit codebook index, 99.95% compression, 34.16 dB average SNR.
+- [CV Studio](https://cv-studio-woad-beta.vercel.app/): SaaS CV builder with a multi-step wizard and live preview.
+
+## Writing
+
+- [Notes on the portfolio](https://omarahameds2010-lab.github.io/portfolio-/#notes): why the reranker was rejected, tenant isolation with RLS, Arabic normalization, and a certificate race fixed by a unique index.
+
+## Contact
+
+- Portfolio: https://omarahameds2010-lab.github.io/portfolio-/
+- GitHub: https://github.com/omarahameds2010-lab
+- LinkedIn: https://www.linkedin.com/in/omar-ase
+- Email: omarahameds2010@gmail.com
+
+## Optional
+
+- [Full technical profile (llms-full.txt)](https://omarahameds2010-lab.github.io/portfolio-/llms-full.txt)

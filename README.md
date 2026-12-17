@@ -15,6 +15,8 @@ No build step, no dependencies:
 - `data/facts.md` - every number on the site and where it comes from
 - `docs/ROADMAP.md` - next iterations
 - `sitemap.xml` + `robots.txt` - SEO files served by GitHub Pages
+- `llms.txt` + `llms-full.txt` - Markdown summaries for AI crawlers and assistants
+- `googlebe907ca81b51bcd4.html` - Google Search Console verification file (do not rename)
 
 ## Update content
 

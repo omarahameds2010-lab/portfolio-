@@ -1,0 +1,75 @@
+# Omar Ahmed - Complete Technical Profile
+
+Omar Ahmed is a 16-year-old AI systems architect based in Cairo, Egypt, and the founder of SANAD. His work spans multi-tenant EdTech infrastructure, Arabic-first retrieval and evaluation, and applied deep learning. This file is a machine-readable summary of the portfolio at https://omarahameds2010-lab.github.io/portfolio-/.
+
+## 1. Identity
+
+- Name: Omar Ahmed (Omar Ahmed Samir Mohamed)
+- Location: Cairo, Egypt
+- Role: AI Systems Architect, founder of SANAD
+- Languages: Arabic (native), English (B2+), German (A1)
+- Education: Baccalaureate at Ibn Atta Allah Secondary School (2024-present); iSchool AI and web development tracks (2025-present); Digital Egypt Cubs Initiative (DECI), MCIT Egypt - Level One (Udacity, Nov 2025) and Level Two (iSchool, Sep 2026)
+- Leadership: MUN delegate in the UNCSW committee at SBOA Magnus MUN 2026 (UN Women, GYDI); accepted into the third cohort of the Junior Presidential Leadership Program (JPLP), National Training Academy
+- Links: https://github.com/omarahameds2010-lab, https://www.linkedin.com/in/omar-ase, omarahameds2010@gmail.com
+
+## 2. SANAD LMS - multi-tenant learning platform
+
+SANAD LMS is a learning platform for Egyptian teachers. One core system serves many teachers ("tenants"): each teacher gets an independent branded space with courses, students, payments, certificates, notifications and analytics, without forking the codebase.
+
+- Problem: a typical teacher runs a course through WhatsApp groups, Facebook pages and recorded YouTube videos - no way to know who enrolled or paid, no timed exams with attempt limits, no verifiable certificates. International LMS products are expensive, English-first, and not built for Arabic RTL or the teacher's own brand.
+- Product: student journey (dashboard, lessons, video, assignments, exams, results and review, verifiable certificate), teacher workspace (course builder, grading queues, analytics, finance statements, certificate issuance), an AI study companion grounded in the teacher's own material, and public teacher spaces and certificate verification.
+- Security: PostgreSQL Row-Level Security with FORCE RLS and a runtime role that is not a superuser and cannot bypass RLS. Even if application code forgets a tenant filter, the database will not return another tenant's rows. A Prisma extension sets the tenant inside a short transaction on every pooled connection; a query without tenant context is refused instead of running unscoped.
+- Identity: Argon2id password hashing; refresh tokens stored only as hashes and rotated on every use; reuse detection revokes the whole token family and writes a critical security event; an HMAC-chained, tamper-evident audit log with an on-demand verification endpoint.
+- Money: idempotency keys on every financial mutation, a double-entry ledger as the source of truth, HMAC-verified payment webhooks (Paymob, Fawry) settled in one transaction.
+- Concurrency: a real certificate race in the first live run was fixed with a database-level partial unique index, not application retries.
+- Tests: 937 automated tests verified on 13 December 2026 - 575 API tests across 57 Jest suites and 362 web tests across 28 Vitest files.
+- Stack: Next.js 15, React, TypeScript, NestJS 10, Prisma, PostgreSQL, Redis, BullMQ, Docker.
+
+## 3. SANAD Arabic RAG - retrieval and evaluation
+
+SANAD RAG is an evaluation-first Arabic retrieval and learning-memory engine built to reduce hallucination in Arabic educational and classical heritage content.
+
+- Arabic-native retrieval: conservative normalization with hamza-seat unification and consonant-skeleton root matching, Egyptian colloquial-to-MSA mapping at query time, and hybrid BM25 + dense search.
+- Benchmark v1: 319 questions over 18 golden sources (544 chunks) in an isolated temporary index, retrieval-only, top-k=5, BAAI/bge-m3 embeddings, no reranker, no query expansion. Recall@5 0.9498. The run is frozen in the repository's docs/benchmark_results.md.
+- Negative results are published: a cross-encoder reranker (BAAI/bge-reranker-base) lowered every metric on this benchmark and was rejected. BM25-only was stronger than equal-weight hybrid on this question set. These are documented as findings about the corpus, not hidden.
+- Evidence-first output: extractive citations with source hashes (SHA-256 manifest) and a bilingual evidence explorer.
+- Tests: 225 tests passing in the RAG engine (verified 13 December 2026), with ruff and mypy in CI.
+- Stack: Python, FastAPI, Qdrant, SQLite, hybrid search, cross-encoder reranking (evaluated), Docker, GitHub Actions.
+
+## 4. MERIDIAN - market terminal
+
+A bilingual English/Arabic real-time market terminal with live DXY, gold, FX and crypto feeds, 30-day charts, SMA20, RSI, volatility and Fear & Greed sentiment. Omar led the sprint team from architecture to deployment. The assistant is deliberately scoped to explain only on-screen indicators and to refuse price prediction. Live: https://omarahameds2010-lab.github.io/MERIDIAN/
+
+## 5. Semantic Communication AI
+
+A PyTorch VQ-VAE system that compresses 4096-dimensional float32 IoT signals into a 9-bit codebook index: 99.95% data compression, roughly 15,000x fewer transmission bits, reconstructing at 34.16 dB average SNR across periodic and noisy signals. Repository: https://github.com/omarahameds2010-lab/Ultra-Efficient-Semantic-Communication
+
+## 6. Other selected work
+
+- CV Studio: a SaaS CV builder with a multi-step wizard, live preview, six templates, AI writing help and a multi-CV dashboard. https://cv-studio-woad-beta.vercel.app/
+- AI Code Review Assistant: automated pull-request and file review with a modular NestJS backend, Swagger docs, JWT auth and vector-backed context retrieval. https://github.com/omarahameds2010-lab/ai-code-review-assistant
+- Arabic Learning Platform: an RTL Arabic learning platform gifted to a teacher - authentication, admin and student dashboards, an exam engine and protected video.
+- Secure Smart Home Eco-System: DECI capstone (team lead) - Flask API, ESP32 biometric access, an energy calculator and a safety circuit designed around the CIA triad.
+
+## 7. Evaluation philosophy
+
+Omar's approach is "measure the retriever before claiming the system": freeze a benchmark, isolate the index, report per-question labels, and publish the arms that lost. The reranker rejection and the BM25 result are examples. The portfolio states only sourced numbers, and its facts ledger (data/facts.md) records where every number on the site comes from.
+
+## 8. Selected credentials
+
+21 certificates on record, including: DECI Level One (Udacity) and Level Two (iSchool); Wolfram U - Wolfram Language Level 1 and an Elementary Introduction to the Wolfram Language; HubSpot Academy - Social Media Certified; TOFAS International Test - JavaScript Level 1; FreeAcademy.ai - Deep Learning with PyTorch, SQL Architecture in the AI Era, Mathematics for AI; Coursera - Business Analysis & Process Management, Build a Free Website with WordPress, Getting Started with Microsoft Excel; HAMG Academy - Electronic Contracts & Liability for System Errors; TED-Ed Idea Workshop; UNDP Youth for Climate Action; For9a Essential Labor Market Skills.
+
+## 9. Honest limits
+
+- The SANAD LMS API currently runs on a laptop behind a tunnel; a stable hosted API is the next step.
+- The audit hash chain is tamper-evident, not tamper-proof against an attacker who also controls the server secret.
+- SANAD Benchmark v1 is small and single-domain; its labels are model-assisted and audited, not perfect.
+- The protected video pipeline is not exercised end to end in the current demo.
+
+## 10. Canonical links
+
+- Portfolio: https://omarahameds2010-lab.github.io/portfolio-/
+- GitHub: https://github.com/omarahameds2010-lab
+- LinkedIn: https://www.linkedin.com/in/omar-ase
+- SANAD RAG repository: https://github.com/omarahameds2010-lab/sanad-rag
+- MERIDIAN live: https://omarahameds2010-lab.github.io/MERIDIAN/
