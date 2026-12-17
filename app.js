@@ -127,7 +127,7 @@
 
   /* ---------------- rendering ---------------- */
   function render(data) {
-    const { hero, about, flagship, caseStudy, research, projects, certificates, experience, skills, languages, events, contact, footer } = data;
+    const { hero, about, flagship, caseStudy, research, projects, notes, certificates, experience, skills, languages, events, contact, footer } = data;
 
     /* nav */
     const navMarkup = (item, index) =>
@@ -381,11 +381,42 @@
       </div>`;
     }
 
-    /* certificates */
+    /* notes */
+    const notesSection = $("#notes");
+    if (notesSection && notes) {
+      notesSection.innerHTML = `<div class="wrap">
+        ${sectionHead("06", notes.label, notes.titleHtml, esc(notes.desc))}
+        <div class="notes-list" data-reveal>
+          ${notes.items.map((note, index) => `
+            <details class="note">
+              <summary>
+                <span class="note-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+                <span class="note-main">
+                  <span class="note-title">${esc(note.title)}</span>
+                  <span class="note-summary">${esc(note.summary)}</span>
+                </span>
+                <span class="note-tag">${esc(note.tag)}</span>
+                <span class="note-arrow" aria-hidden="true"></span>
+              </summary>
+              <div class="note-body">
+                ${note.body.map((paragraph) => `<p>${esc(paragraph)}</p>`).join("")}
+              </div>
+            </details>`).join("")}
+        </div>
+      </div>`;
+    }
+
+    /* certificates - newest first */
     const certSection = $("#certificates");
     if (certSection) {
+      const monthIndex = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+      const certTime = (value) => {
+        const match = String(value || "").match(/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+(\d{4})/i);
+        return match ? Number(match[2]) * 12 + monthIndex[match[1].slice(0, 3).toLowerCase()] : -1;
+      };
+      const sortedCertificates = [...certificates.items].sort((a, b) => certTime(b.date) - certTime(a.date));
       certSection.innerHTML = `<div class="wrap">
-        ${sectionHead("06", certificates.label, certificates.titleHtml, esc(certificates.desc))}
+        ${sectionHead("07", certificates.label, certificates.titleHtml, esc(certificates.desc))}
         <div class="cert-toolbar" data-reveal>
           <div class="filter-row" id="certFilters" role="group" aria-label="Filter certificates">
             ${certificates.filters.map((filter) => `<button class="filter-btn" type="button" data-filter="${esc(filter.id)}" aria-pressed="${filter.id === "all"}">${esc(filter.label)}</button>`).join("")}
@@ -393,7 +424,7 @@
           <span class="cert-count" id="certCount" aria-live="polite">${certificates.items.length} on record</span>
         </div>
         <div class="cert-grid" id="certGrid">
-          ${certificates.items.map((certificate) => {
+          ${sortedCertificates.map((certificate) => {
             const cats = certificate.cats.join(" ");
             return `<article class="cert-card" data-cats="${esc(cats)}" data-reveal>
               <div class="cert-media">
@@ -419,7 +450,7 @@
     const experienceSection = $("#experience");
     if (experienceSection) {
       experienceSection.innerHTML = `<div class="wrap">
-        ${sectionHead("07", experience.label, experience.titleHtml)}
+        ${sectionHead("08", experience.label, experience.titleHtml)}
         <ol class="xp-list">
           ${experience.items.map((item) => `
             <li class="xp-row" data-reveal>
@@ -441,7 +472,7 @@
     const skillsSection = $("#skills");
     if (skillsSection) {
       skillsSection.innerHTML = `<div class="wrap">
-        ${sectionHead("08", skills.label, skills.titleHtml, esc(skills.desc))}
+        ${sectionHead("09", skills.label, skills.titleHtml, esc(skills.desc))}
         <div class="skills-grid" data-reveal>
           ${skills.groups.map((group) => `
             <div class="skill-group">
@@ -460,7 +491,7 @@
     const contactSection = $("#contact");
     if (contactSection) {
       contactSection.innerHTML = `<div class="contact-card" data-reveal>
-        <p class="section-label"><span class="section-index">09</span><span>${esc(contact.label)}</span></p>
+        <p class="section-label"><span class="section-index">10</span><span>${esc(contact.label)}</span></p>
         <h2 class="contact-title">${contact.titleHtml}</h2>
         <p class="contact-desc">${esc(contact.desc)}</p>
         <div class="contact-actions">

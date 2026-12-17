@@ -33,5 +33,6 @@ Ideas for the next iterations. Nothing here is a promise; it is a queue.
 
 ## Writing
 
-- [ ] Notes section: short engineering write-ups (RLS pitfalls, Arabic normalization, evaluation design). Each note as a JSON entry + a modal or a separate page.
+- [x] Notes section: four engineering notes (reranker rejection, RLS, Arabic normalization, certificate race) as JSON entries with expandable details.
+- [ ] More notes over time: each one a JSON entry in `notes.items`.
 - [ ] A "now" page: what is being built this month.
